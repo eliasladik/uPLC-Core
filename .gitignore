@@ -1,0 +1,45 @@
+# --- OS files ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Editors / IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- OpenPLC Editor / STruC++ / MatIEC build artifacts ---
+# Keep compiled .stlib archives in Git, ignore all other build outputs
+build/*
+!build/.gitkeep
+!build/*.stlib
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.out
+*.exe
+*.c
+*.h
+*.cpp
+*.hpp
+*.log
+*.tmp
+*.bak
+
+# --- Local archives ---
+*.zip
