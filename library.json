@@ -1,0 +1,7 @@
+{
+  "name": "uPLC-Core",
+  "displayName": "uPLC-Core",
+  "version": "1.0.0",
+  "namespace": "uplc_core",
+  "description": "Lightweight IEC 61131-3 ST function block library (24 blocks) for OpenPLC on microcontrollers (ESP32, RP2040, STM32, Arduino)."
+}

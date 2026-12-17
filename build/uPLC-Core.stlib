@@ -1,0 +1,2969 @@
+{
+  "formatVersion": 1,
+  "manifest": {
+    "name": "uPLC-Core",
+    "version": "1.0.0",
+    "namespace": "uplc_core",
+    "functions": [],
+    "functionBlocks": [
+      {
+        "name": "FB_ALARMLATCH",
+        "displayName": "FB_AlarmLatch",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "FAULTIN",
+            "type": "BOOL",
+            "displayName": "FaultIn"
+          },
+          {
+            "name": "ONDELAY",
+            "type": "TIME",
+            "displayName": "OnDelay",
+            "initialValue": "T#500ms"
+          },
+          {
+            "name": "AUTORESET",
+            "type": "BOOL",
+            "displayName": "AutoReset",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "ACK",
+            "type": "BOOL",
+            "displayName": "Ack"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ALARMACTIVE",
+            "type": "BOOL",
+            "displayName": "AlarmActive"
+          },
+          {
+            "name": "ALARMLATCHED",
+            "type": "BOOL",
+            "displayName": "AlarmLatched"
+          },
+          {
+            "name": "UNACKED",
+            "type": "BOOL",
+            "displayName": "Unacked"
+          },
+          {
+            "name": "NEWALARMPULSE",
+            "type": "BOOL",
+            "displayName": "NewAlarmPulse"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "T_DELAY",
+            "type": "TON",
+            "displayName": "T_Delay"
+          },
+          {
+            "name": "R_ALARM",
+            "type": "R_TRIG",
+            "displayName": "R_Alarm"
+          },
+          {
+            "name": "R_ACK",
+            "type": "R_TRIG",
+            "displayName": "R_Ack"
+          },
+          {
+            "name": "LATCHED",
+            "type": "BOOL",
+            "displayName": "Latched"
+          },
+          {
+            "name": "ACKED",
+            "type": "BOOL",
+            "displayName": "Acked"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_ANALOGSCALEFILTER",
+        "displayName": "FB_AnalogScaleFilter",
+        "inputs": [
+          {
+            "name": "RAWVAL",
+            "type": "UINT",
+            "displayName": "RawVal"
+          },
+          {
+            "name": "RAWMIN",
+            "type": "REAL",
+            "displayName": "RawMin",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "RAWMAX",
+            "type": "REAL",
+            "displayName": "RawMax",
+            "initialValue": "4095.0"
+          },
+          {
+            "name": "ENGMIN",
+            "type": "REAL",
+            "displayName": "EngMin",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "ENGMAX",
+            "type": "REAL",
+            "displayName": "EngMax",
+            "initialValue": "100.0"
+          },
+          {
+            "name": "ALPHA",
+            "type": "REAL",
+            "displayName": "Alpha",
+            "initialValue": "0.2"
+          },
+          {
+            "name": "CLAMP",
+            "type": "BOOL",
+            "displayName": "Clamp",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "displayName": "Reset",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTVAL",
+            "type": "REAL",
+            "displayName": "OutVal"
+          },
+          {
+            "name": "PERCENT",
+            "type": "REAL",
+            "displayName": "Percent"
+          },
+          {
+            "name": "ERROR",
+            "type": "BOOL",
+            "displayName": "Error"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "RAWF",
+            "type": "REAL",
+            "displayName": "RawF"
+          },
+          {
+            "name": "NORM",
+            "type": "REAL",
+            "displayName": "Norm"
+          },
+          {
+            "name": "FILTNORM",
+            "type": "REAL",
+            "displayName": "FiltNorm"
+          },
+          {
+            "name": "EFFALPHA",
+            "type": "REAL",
+            "displayName": "EffAlpha"
+          },
+          {
+            "name": "INITIALIZED",
+            "type": "BOOL",
+            "displayName": "Initialized"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_ANALOGTOSERVO",
+        "displayName": "FB_AnalogToServo",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "ANGLEDEG",
+            "type": "REAL",
+            "displayName": "AngleDeg",
+            "initialValue": "90.0"
+          },
+          {
+            "name": "HOMEDEG",
+            "type": "REAL",
+            "displayName": "HomeDeg",
+            "initialValue": "90.0"
+          },
+          {
+            "name": "OFFONDISABLE",
+            "type": "BOOL",
+            "displayName": "OffOnDisable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "MINDEG",
+            "type": "REAL",
+            "displayName": "MinDeg",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "MAXDEG",
+            "type": "REAL",
+            "displayName": "MaxDeg",
+            "initialValue": "180.0"
+          },
+          {
+            "name": "MINPULSEMS",
+            "type": "REAL",
+            "displayName": "MinPulseMs",
+            "initialValue": "0.5"
+          },
+          {
+            "name": "MAXPULSEMS",
+            "type": "REAL",
+            "displayName": "MaxPulseMs",
+            "initialValue": "2.5"
+          },
+          {
+            "name": "PWMFREQHZ",
+            "type": "REAL",
+            "displayName": "PwmFreqHz",
+            "initialValue": "50.0"
+          },
+          {
+            "name": "PWMMAXRAW",
+            "type": "UINT",
+            "displayName": "PwmMaxRaw",
+            "initialValue": "65535"
+          },
+          {
+            "name": "INVERT",
+            "type": "BOOL",
+            "displayName": "Invert",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "PWMOUT",
+            "type": "UINT",
+            "displayName": "PwmOut"
+          },
+          {
+            "name": "CLAMPED",
+            "type": "BOOL",
+            "displayName": "Clamped"
+          },
+          {
+            "name": "ERROR",
+            "type": "BOOL",
+            "displayName": "Error"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "PERIODMS",
+            "type": "REAL",
+            "displayName": "PeriodMs"
+          },
+          {
+            "name": "EFFMAXPULSE",
+            "type": "REAL",
+            "displayName": "EffMaxPulse"
+          },
+          {
+            "name": "TARGETDEG",
+            "type": "REAL",
+            "displayName": "TargetDeg"
+          },
+          {
+            "name": "EFFANGLE",
+            "type": "REAL",
+            "displayName": "EffAngle"
+          },
+          {
+            "name": "NORM",
+            "type": "REAL",
+            "displayName": "Norm"
+          },
+          {
+            "name": "PULSEMS",
+            "type": "REAL",
+            "displayName": "PulseMs"
+          },
+          {
+            "name": "DUTY",
+            "type": "REAL",
+            "displayName": "Duty"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_BLINKPATTERN",
+        "displayName": "FB_BlinkPattern",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable"
+          },
+          {
+            "name": "TIMEON",
+            "type": "TIME",
+            "displayName": "TimeOn",
+            "initialValue": "T#500ms"
+          },
+          {
+            "name": "TIMEOFF",
+            "type": "TIME",
+            "displayName": "TimeOff",
+            "initialValue": "T#500ms"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Q",
+            "type": "BOOL"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "OUTSTATE",
+            "type": "BOOL",
+            "displayName": "OutState"
+          },
+          {
+            "name": "T_ON",
+            "type": "TON",
+            "displayName": "T_On"
+          },
+          {
+            "name": "T_OFF",
+            "type": "TON",
+            "displayName": "T_Off"
+          },
+          {
+            "name": "R_EN",
+            "type": "R_TRIG",
+            "displayName": "R_En"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_BUTTONCTRL",
+        "displayName": "FB_ButtonCtrl",
+        "inputs": [
+          {
+            "name": "BTNIN",
+            "type": "BOOL",
+            "displayName": "BtnIn"
+          },
+          {
+            "name": "DEBOUNCETIME",
+            "type": "TIME",
+            "displayName": "DebounceTime",
+            "initialValue": "T#30ms"
+          },
+          {
+            "name": "LONGPRESSTIME",
+            "type": "TIME",
+            "displayName": "LongPressTime",
+            "initialValue": "T#1000ms"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "STATE",
+            "type": "BOOL",
+            "displayName": "State"
+          },
+          {
+            "name": "SHORTPULSE",
+            "type": "BOOL",
+            "displayName": "ShortPulse"
+          },
+          {
+            "name": "LONGPULSE",
+            "type": "BOOL",
+            "displayName": "LongPulse"
+          },
+          {
+            "name": "LONGACTIVE",
+            "type": "BOOL",
+            "displayName": "LongActive"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "T_ON",
+            "type": "TON",
+            "displayName": "T_On"
+          },
+          {
+            "name": "T_OFF",
+            "type": "TON",
+            "displayName": "T_Off"
+          },
+          {
+            "name": "T_LONG",
+            "type": "TON",
+            "displayName": "T_Long"
+          },
+          {
+            "name": "R_BTN",
+            "type": "R_TRIG",
+            "displayName": "R_Btn"
+          },
+          {
+            "name": "F_BTN",
+            "type": "F_TRIG",
+            "displayName": "F_Btn"
+          },
+          {
+            "name": "R_LONG",
+            "type": "R_TRIG",
+            "displayName": "R_Long"
+          },
+          {
+            "name": "CLEANSTATE",
+            "type": "BOOL",
+            "displayName": "CleanState"
+          },
+          {
+            "name": "LONGLATCH",
+            "type": "BOOL",
+            "displayName": "LongLatch"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_COMMWATCHDOG",
+        "displayName": "FB_CommWatchdog",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "HEARTBEAT",
+            "type": "BOOL",
+            "displayName": "Heartbeat"
+          },
+          {
+            "name": "TIMEOUT",
+            "type": "TIME",
+            "displayName": "Timeout",
+            "initialValue": "T#5s"
+          },
+          {
+            "name": "AUTORECOVER",
+            "type": "BOOL",
+            "displayName": "AutoRecover",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "ACKRESET",
+            "type": "BOOL",
+            "displayName": "AckReset",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "COMMOK",
+            "type": "BOOL",
+            "displayName": "CommOK"
+          },
+          {
+            "name": "FAULT",
+            "type": "BOOL",
+            "displayName": "Fault"
+          },
+          {
+            "name": "SAFEMODE",
+            "type": "BOOL",
+            "displayName": "SafeMode"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "R_HB",
+            "type": "R_TRIG",
+            "displayName": "R_Hb"
+          },
+          {
+            "name": "F_HB",
+            "type": "F_TRIG",
+            "displayName": "F_Hb"
+          },
+          {
+            "name": "ALIVE",
+            "type": "BOOL",
+            "displayName": "Alive"
+          },
+          {
+            "name": "FAULTLATCH",
+            "type": "BOOL",
+            "displayName": "FaultLatch"
+          },
+          {
+            "name": "T_TIMEOUT",
+            "type": "TON",
+            "displayName": "T_Timeout"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_FLOWTOTALIZER",
+        "displayName": "FB_FlowTotalizer",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "USEPULSEMODE",
+            "type": "BOOL",
+            "displayName": "UsePulseMode",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "PULSEIN",
+            "type": "BOOL",
+            "displayName": "PulseIn",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "UNITSPERPULSE",
+            "type": "REAL",
+            "displayName": "UnitsPerPulse",
+            "initialValue": "1.0"
+          },
+          {
+            "name": "RATEPERMIN",
+            "type": "REAL",
+            "displayName": "RatePerMin",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "DTSEC",
+            "type": "REAL",
+            "displayName": "DtSec",
+            "initialValue": "0.05"
+          },
+          {
+            "name": "BATCHTARGET",
+            "type": "REAL",
+            "displayName": "BatchTarget",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "RESETBATCH",
+            "type": "BOOL",
+            "displayName": "ResetBatch",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "RESETTOTAL",
+            "type": "BOOL",
+            "displayName": "ResetTotal",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "TOTALVAL",
+            "type": "REAL",
+            "displayName": "TotalVal"
+          },
+          {
+            "name": "BATCHVAL",
+            "type": "REAL",
+            "displayName": "BatchVal"
+          },
+          {
+            "name": "REMAINING",
+            "type": "REAL",
+            "displayName": "Remaining"
+          },
+          {
+            "name": "BATCHDONE",
+            "type": "BOOL",
+            "displayName": "BatchDone"
+          },
+          {
+            "name": "PULSECOUNT",
+            "type": "UDINT",
+            "displayName": "PulseCount"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "R_PULSE",
+            "type": "R_TRIG",
+            "displayName": "R_Pulse"
+          },
+          {
+            "name": "R_RESETBATCH",
+            "type": "R_TRIG",
+            "displayName": "R_ResetBatch"
+          },
+          {
+            "name": "R_RESETTOTAL",
+            "type": "R_TRIG",
+            "displayName": "R_ResetTotal"
+          },
+          {
+            "name": "TOT",
+            "type": "REAL",
+            "displayName": "Tot"
+          },
+          {
+            "name": "BAT",
+            "type": "REAL",
+            "displayName": "Bat"
+          },
+          {
+            "name": "PULSES",
+            "type": "UDINT",
+            "displayName": "Pulses"
+          },
+          {
+            "name": "DELTA",
+            "type": "REAL",
+            "displayName": "Delta"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_HYSTERESISRELAY",
+        "displayName": "FB_HysteresisRelay",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "PV",
+            "type": "REAL"
+          },
+          {
+            "name": "SP",
+            "type": "REAL"
+          },
+          {
+            "name": "HYST",
+            "type": "REAL",
+            "displayName": "Hyst",
+            "initialValue": "1.0"
+          },
+          {
+            "name": "COOLMODE",
+            "type": "BOOL",
+            "displayName": "CoolMode",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "MINONTIME",
+            "type": "TIME",
+            "displayName": "MinOnTime",
+            "initialValue": "T#5s"
+          },
+          {
+            "name": "MINOFFTIME",
+            "type": "TIME",
+            "displayName": "MinOffTime",
+            "initialValue": "T#5s"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Q",
+            "type": "BOOL"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "HALFH",
+            "type": "REAL",
+            "displayName": "HalfH"
+          },
+          {
+            "name": "REQON",
+            "type": "BOOL",
+            "displayName": "ReqOn"
+          },
+          {
+            "name": "REQOFF",
+            "type": "BOOL",
+            "displayName": "ReqOff"
+          },
+          {
+            "name": "OUTSTATE",
+            "type": "BOOL",
+            "displayName": "OutState"
+          },
+          {
+            "name": "T_MINON",
+            "type": "TON",
+            "displayName": "T_MinOn"
+          },
+          {
+            "name": "T_MINOFF",
+            "type": "TON",
+            "displayName": "T_MinOff"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_LEADLAG2",
+        "displayName": "FB_LeadLag2",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "CMDRUN",
+            "type": "BOOL",
+            "displayName": "CmdRun"
+          },
+          {
+            "name": "BOOSTREQ",
+            "type": "BOOL",
+            "displayName": "BoostReq",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "FAULT1",
+            "type": "BOOL",
+            "displayName": "Fault1",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "FAULT2",
+            "type": "BOOL",
+            "displayName": "Fault2",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "AUTOSWAP",
+            "type": "BOOL",
+            "displayName": "AutoSwap",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "SWAPPULSE",
+            "type": "BOOL",
+            "displayName": "SwapPulse",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "RUN1",
+            "type": "BOOL",
+            "displayName": "Run1"
+          },
+          {
+            "name": "RUN2",
+            "type": "BOOL",
+            "displayName": "Run2"
+          },
+          {
+            "name": "LEADUNIT",
+            "type": "INT",
+            "displayName": "LeadUnit"
+          },
+          {
+            "name": "BOTHFAULT",
+            "type": "BOOL",
+            "displayName": "BothFault"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "CURLEAD",
+            "type": "INT",
+            "displayName": "CurLead"
+          },
+          {
+            "name": "OUT1",
+            "type": "BOOL",
+            "displayName": "Out1"
+          },
+          {
+            "name": "OUT2",
+            "type": "BOOL",
+            "displayName": "Out2"
+          },
+          {
+            "name": "FIRSTRUNDONE",
+            "type": "BOOL",
+            "displayName": "FirstRunDone"
+          },
+          {
+            "name": "R_CMD",
+            "type": "R_TRIG",
+            "displayName": "R_Cmd"
+          },
+          {
+            "name": "R_SWAP",
+            "type": "R_TRIG",
+            "displayName": "R_Swap"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_LINEARLUT5",
+        "displayName": "FB_LinearLUT5",
+        "inputs": [
+          {
+            "name": "INX",
+            "type": "REAL",
+            "displayName": "InX"
+          },
+          {
+            "name": "X0",
+            "type": "REAL",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "X1",
+            "type": "REAL",
+            "initialValue": "1024.0"
+          },
+          {
+            "name": "X2",
+            "type": "REAL",
+            "initialValue": "2048.0"
+          },
+          {
+            "name": "X3",
+            "type": "REAL",
+            "initialValue": "3072.0"
+          },
+          {
+            "name": "X4",
+            "type": "REAL",
+            "initialValue": "4095.0"
+          },
+          {
+            "name": "Y0",
+            "type": "REAL",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "Y1",
+            "type": "REAL",
+            "initialValue": "25.0"
+          },
+          {
+            "name": "Y2",
+            "type": "REAL",
+            "initialValue": "50.0"
+          },
+          {
+            "name": "Y3",
+            "type": "REAL",
+            "initialValue": "75.0"
+          },
+          {
+            "name": "Y4",
+            "type": "REAL",
+            "initialValue": "100.0"
+          },
+          {
+            "name": "CLAMP",
+            "type": "BOOL",
+            "displayName": "Clamp",
+            "initialValue": "TRUE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTY",
+            "type": "REAL",
+            "displayName": "OutY"
+          },
+          {
+            "name": "OUTOFRANGE",
+            "type": "BOOL",
+            "displayName": "OutOfRange"
+          },
+          {
+            "name": "ERROR",
+            "type": "BOOL",
+            "displayName": "Error"
+          }
+        ],
+        "inouts": [],
+        "locals": [],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_MEDIAN3",
+        "displayName": "FB_Median3",
+        "inputs": [
+          {
+            "name": "INVAL",
+            "type": "REAL",
+            "displayName": "InVal"
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "displayName": "Reset",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTVAL",
+            "type": "REAL",
+            "displayName": "OutVal"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "S0",
+            "type": "REAL"
+          },
+          {
+            "name": "S1",
+            "type": "REAL"
+          },
+          {
+            "name": "S2",
+            "type": "REAL"
+          },
+          {
+            "name": "INITIALIZED",
+            "type": "BOOL",
+            "displayName": "Initialized"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_MOTORHBRIDGE",
+        "displayName": "FB_MotorHBridge",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "CMDFWD",
+            "type": "BOOL",
+            "displayName": "CmdFwd"
+          },
+          {
+            "name": "CMDREV",
+            "type": "BOOL",
+            "displayName": "CmdRev"
+          },
+          {
+            "name": "LIMITFWD",
+            "type": "BOOL",
+            "displayName": "LimitFwd",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "LIMITREV",
+            "type": "BOOL",
+            "displayName": "LimitRev",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "SPEEDPCT",
+            "type": "REAL",
+            "displayName": "SpeedPct",
+            "initialValue": "100.0"
+          },
+          {
+            "name": "MAXPWMRAW",
+            "type": "UINT",
+            "displayName": "MaxPwmRaw",
+            "initialValue": "65535"
+          },
+          {
+            "name": "DEADTIME",
+            "type": "TIME",
+            "displayName": "DeadTime",
+            "initialValue": "T#200ms"
+          },
+          {
+            "name": "BRAKEONSTOP",
+            "type": "BOOL",
+            "displayName": "BrakeOnStop",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTFWD",
+            "type": "BOOL",
+            "displayName": "OutFwd"
+          },
+          {
+            "name": "OUTREV",
+            "type": "BOOL",
+            "displayName": "OutRev"
+          },
+          {
+            "name": "PWMOUT",
+            "type": "UINT",
+            "displayName": "PwmOut"
+          },
+          {
+            "name": "DIRECTION",
+            "type": "INT",
+            "displayName": "Direction"
+          },
+          {
+            "name": "SWITCHING",
+            "type": "BOOL",
+            "displayName": "Switching"
+          },
+          {
+            "name": "CONFLICTERR",
+            "type": "BOOL",
+            "displayName": "ConflictErr"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "TARGETDIR",
+            "type": "INT",
+            "displayName": "TargetDir"
+          },
+          {
+            "name": "CURDIR",
+            "type": "INT",
+            "displayName": "CurDir"
+          },
+          {
+            "name": "LASTACTIVEDIR",
+            "type": "INT",
+            "displayName": "LastActiveDir"
+          },
+          {
+            "name": "T_IDLE",
+            "type": "TON",
+            "displayName": "T_Idle"
+          },
+          {
+            "name": "EFFSPEED",
+            "type": "REAL",
+            "displayName": "EffSpeed"
+          },
+          {
+            "name": "ISSWITCHING",
+            "type": "BOOL",
+            "displayName": "IsSwitching"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_MOTORPWMBOOST",
+        "displayName": "FB_MotorPwmBoost",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "SPEEDPCT",
+            "type": "REAL",
+            "displayName": "SpeedPct",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "DEADBANDPCT",
+            "type": "REAL",
+            "displayName": "DeadbandPct",
+            "initialValue": "1.0"
+          },
+          {
+            "name": "MINRUNPCT",
+            "type": "REAL",
+            "displayName": "MinRunPct",
+            "initialValue": "30.0"
+          },
+          {
+            "name": "KICKPCT",
+            "type": "REAL",
+            "displayName": "KickPct",
+            "initialValue": "100.0"
+          },
+          {
+            "name": "KICKTIME",
+            "type": "TIME",
+            "displayName": "KickTime",
+            "initialValue": "T#250ms"
+          },
+          {
+            "name": "MAXPWMRAW",
+            "type": "UINT",
+            "displayName": "MaxPwmRaw",
+            "initialValue": "65535"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "PWMOUT",
+            "type": "UINT",
+            "displayName": "PwmOut"
+          },
+          {
+            "name": "EFFECTIVEPCT",
+            "type": "REAL",
+            "displayName": "EffectivePct"
+          },
+          {
+            "name": "RUNNING",
+            "type": "BOOL",
+            "displayName": "Running"
+          },
+          {
+            "name": "KICKACTIVE",
+            "type": "BOOL",
+            "displayName": "KickActive"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "EFFSPEED",
+            "type": "REAL",
+            "displayName": "EffSpeed"
+          },
+          {
+            "name": "EFFDEAD",
+            "type": "REAL",
+            "displayName": "EffDead"
+          },
+          {
+            "name": "EFFMIN",
+            "type": "REAL",
+            "displayName": "EffMin"
+          },
+          {
+            "name": "EFFKICK",
+            "type": "REAL",
+            "displayName": "EffKick"
+          },
+          {
+            "name": "NORM",
+            "type": "REAL",
+            "displayName": "Norm"
+          },
+          {
+            "name": "SCALEDPCT",
+            "type": "REAL",
+            "displayName": "ScaledPct"
+          },
+          {
+            "name": "OUTPCT",
+            "type": "REAL",
+            "displayName": "OutPct"
+          },
+          {
+            "name": "REQRUN",
+            "type": "BOOL",
+            "displayName": "ReqRun"
+          },
+          {
+            "name": "KICKING",
+            "type": "BOOL",
+            "displayName": "Kicking"
+          },
+          {
+            "name": "R_RUN",
+            "type": "R_TRIG",
+            "displayName": "R_Run"
+          },
+          {
+            "name": "T_KICK",
+            "type": "TON",
+            "displayName": "T_Kick"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_PACK8",
+        "displayName": "FB_Pack8",
+        "inputs": [
+          {
+            "name": "B0",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B1",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B2",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B3",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B4",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B5",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B6",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "B7",
+            "type": "BOOL",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTREG",
+            "type": "UINT",
+            "displayName": "OutReg"
+          },
+          {
+            "name": "ACTIVECOUNT",
+            "type": "UINT",
+            "displayName": "ActiveCount"
+          },
+          {
+            "name": "ANYON",
+            "type": "BOOL",
+            "displayName": "AnyOn"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "VAL",
+            "type": "UINT",
+            "displayName": "Val"
+          },
+          {
+            "name": "CNT",
+            "type": "UINT",
+            "displayName": "Cnt"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_QUADENCODER",
+        "displayName": "FB_QuadEncoder",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "CHA",
+            "type": "BOOL",
+            "displayName": "ChA"
+          },
+          {
+            "name": "CHB",
+            "type": "BOOL",
+            "displayName": "ChB"
+          },
+          {
+            "name": "INVERTDIR",
+            "type": "BOOL",
+            "displayName": "InvertDir",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "DIVISOR",
+            "type": "INT",
+            "displayName": "Divisor",
+            "initialValue": "4"
+          },
+          {
+            "name": "MINPOS",
+            "type": "INT",
+            "displayName": "MinPos",
+            "initialValue": "0"
+          },
+          {
+            "name": "MAXPOS",
+            "type": "INT",
+            "displayName": "MaxPos",
+            "initialValue": "100"
+          },
+          {
+            "name": "LOADEN",
+            "type": "BOOL",
+            "displayName": "LoadEn",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "LOADPOS",
+            "type": "INT",
+            "displayName": "LoadPos",
+            "initialValue": "0"
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "displayName": "Reset",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "POSITION",
+            "type": "INT",
+            "displayName": "Position"
+          },
+          {
+            "name": "STEPUP",
+            "type": "BOOL",
+            "displayName": "StepUp"
+          },
+          {
+            "name": "STEPDOWN",
+            "type": "BOOL",
+            "displayName": "StepDown"
+          },
+          {
+            "name": "ATMIN",
+            "type": "BOOL",
+            "displayName": "AtMin"
+          },
+          {
+            "name": "ATMAX",
+            "type": "BOOL",
+            "displayName": "AtMax"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "PREVSTATE",
+            "type": "INT",
+            "displayName": "PrevState"
+          },
+          {
+            "name": "CURSTATE",
+            "type": "INT",
+            "displayName": "CurState"
+          },
+          {
+            "name": "TRANS",
+            "type": "INT",
+            "displayName": "Trans"
+          },
+          {
+            "name": "DELTA",
+            "type": "INT",
+            "displayName": "Delta"
+          },
+          {
+            "name": "SUBCOUNT",
+            "type": "INT",
+            "displayName": "SubCount"
+          },
+          {
+            "name": "EFFDIV",
+            "type": "INT",
+            "displayName": "EffDiv"
+          },
+          {
+            "name": "SAFEMIN",
+            "type": "INT",
+            "displayName": "SafeMin"
+          },
+          {
+            "name": "SAFEMAX",
+            "type": "INT",
+            "displayName": "SafeMax"
+          },
+          {
+            "name": "CURPOS",
+            "type": "INT",
+            "displayName": "CurPos"
+          },
+          {
+            "name": "R_LOAD",
+            "type": "R_TRIG",
+            "displayName": "R_Load"
+          },
+          {
+            "name": "INITIALIZED",
+            "type": "BOOL",
+            "displayName": "Initialized"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_RAMPGEN",
+        "displayName": "FB_RampGen",
+        "inputs": [
+          {
+            "name": "TARGET",
+            "type": "REAL",
+            "displayName": "Target"
+          },
+          {
+            "name": "MAXSTEPUP",
+            "type": "REAL",
+            "displayName": "MaxStepUp",
+            "initialValue": "50.0"
+          },
+          {
+            "name": "MAXSTEPDOWN",
+            "type": "REAL",
+            "displayName": "MaxStepDown",
+            "initialValue": "50.0"
+          },
+          {
+            "name": "DTSEC",
+            "type": "REAL",
+            "displayName": "DtSec",
+            "initialValue": "0.05"
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "displayName": "Reset",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "RESETVAL",
+            "type": "REAL",
+            "displayName": "ResetVal",
+            "initialValue": "0.0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTVAL",
+            "type": "REAL",
+            "displayName": "OutVal"
+          },
+          {
+            "name": "ATTARGET",
+            "type": "BOOL",
+            "displayName": "AtTarget"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "CURRENT",
+            "type": "REAL",
+            "displayName": "Current"
+          },
+          {
+            "name": "STEPUP",
+            "type": "REAL",
+            "displayName": "StepUp"
+          },
+          {
+            "name": "STEPDOWN",
+            "type": "REAL",
+            "displayName": "StepDown"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_RUNTIMECOUNTER",
+        "displayName": "FB_RuntimeCounter",
+        "inputs": [
+          {
+            "name": "RUN",
+            "type": "BOOL",
+            "displayName": "Run"
+          },
+          {
+            "name": "DTSEC",
+            "type": "REAL",
+            "displayName": "DtSec",
+            "initialValue": "0.05"
+          },
+          {
+            "name": "SERVICEHOURS",
+            "type": "UDINT",
+            "displayName": "ServiceHours",
+            "initialValue": "100"
+          },
+          {
+            "name": "LOADEN",
+            "type": "BOOL",
+            "displayName": "LoadEn",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "LOADSEC",
+            "type": "UDINT",
+            "displayName": "LoadSec",
+            "initialValue": "0"
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "displayName": "Reset",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "TOTALSEC",
+            "type": "UDINT",
+            "displayName": "TotalSec"
+          },
+          {
+            "name": "HOURS",
+            "type": "UDINT",
+            "displayName": "Hours"
+          },
+          {
+            "name": "MINUTES",
+            "type": "UINT",
+            "displayName": "Minutes"
+          },
+          {
+            "name": "SECONDS",
+            "type": "UINT",
+            "displayName": "Seconds"
+          },
+          {
+            "name": "SERVICEDUE",
+            "type": "BOOL",
+            "displayName": "ServiceDue"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "R_LOAD",
+            "type": "R_TRIG",
+            "displayName": "R_Load"
+          },
+          {
+            "name": "R_RESET",
+            "type": "R_TRIG",
+            "displayName": "R_Reset"
+          },
+          {
+            "name": "SECTOTAL",
+            "type": "UDINT",
+            "displayName": "SecTotal"
+          },
+          {
+            "name": "ACCSEC",
+            "type": "REAL",
+            "displayName": "AccSec"
+          },
+          {
+            "name": "EFFDT",
+            "type": "REAL",
+            "displayName": "EffDt"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_SENSORDIAG",
+        "displayName": "FB_SensorDiag",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "VAL",
+            "type": "REAL",
+            "displayName": "Val"
+          },
+          {
+            "name": "LOWFAULTLIM",
+            "type": "REAL",
+            "displayName": "LowFaultLim",
+            "initialValue": "10.0"
+          },
+          {
+            "name": "HIGHFAULTLIM",
+            "type": "REAL",
+            "displayName": "HighFaultLim",
+            "initialValue": "4085.0"
+          },
+          {
+            "name": "RANGEDELAY",
+            "type": "TIME",
+            "displayName": "RangeDelay",
+            "initialValue": "T#500ms"
+          },
+          {
+            "name": "ENABLESTUCKCHECK",
+            "type": "BOOL",
+            "displayName": "EnableStuckCheck",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "MINDELTA",
+            "type": "REAL",
+            "displayName": "MinDelta",
+            "initialValue": "1.0"
+          },
+          {
+            "name": "STUCKTIME",
+            "type": "TIME",
+            "displayName": "StuckTime",
+            "initialValue": "T#60s"
+          },
+          {
+            "name": "SAFEVALUE",
+            "type": "REAL",
+            "displayName": "SafeValue",
+            "initialValue": "0.0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTVAL",
+            "type": "REAL",
+            "displayName": "OutVal"
+          },
+          {
+            "name": "FAULTLOW",
+            "type": "BOOL",
+            "displayName": "FaultLow"
+          },
+          {
+            "name": "FAULTHIGH",
+            "type": "BOOL",
+            "displayName": "FaultHigh"
+          },
+          {
+            "name": "FAULTSTUCK",
+            "type": "BOOL",
+            "displayName": "FaultStuck"
+          },
+          {
+            "name": "ANYFAULT",
+            "type": "BOOL",
+            "displayName": "AnyFault"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "T_LOW",
+            "type": "TON",
+            "displayName": "T_Low"
+          },
+          {
+            "name": "T_HIGH",
+            "type": "TON",
+            "displayName": "T_High"
+          },
+          {
+            "name": "T_STUCK",
+            "type": "TON",
+            "displayName": "T_Stuck"
+          },
+          {
+            "name": "REFVAL",
+            "type": "REAL",
+            "displayName": "RefVal"
+          },
+          {
+            "name": "MOVED",
+            "type": "BOOL",
+            "displayName": "Moved"
+          },
+          {
+            "name": "INITIALIZED",
+            "type": "BOOL",
+            "displayName": "Initialized"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_SIMPLEPID",
+        "displayName": "FB_SimplePID",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "MANUALMODE",
+            "type": "BOOL",
+            "displayName": "ManualMode",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "MANUALOUT",
+            "type": "REAL",
+            "displayName": "ManualOut",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "SP",
+            "type": "REAL"
+          },
+          {
+            "name": "PV",
+            "type": "REAL"
+          },
+          {
+            "name": "KP",
+            "type": "REAL",
+            "displayName": "Kp",
+            "initialValue": "1.0"
+          },
+          {
+            "name": "KI",
+            "type": "REAL",
+            "displayName": "Ki",
+            "initialValue": "0.1"
+          },
+          {
+            "name": "KD",
+            "type": "REAL",
+            "displayName": "Kd",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "DTSEC",
+            "type": "REAL",
+            "displayName": "DtSec",
+            "initialValue": "0.05"
+          },
+          {
+            "name": "DEADBAND",
+            "type": "REAL",
+            "displayName": "Deadband",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "OUTMIN",
+            "type": "REAL",
+            "displayName": "OutMin",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "OUTMAX",
+            "type": "REAL",
+            "displayName": "OutMax",
+            "initialValue": "100.0"
+          },
+          {
+            "name": "REVERSE",
+            "type": "BOOL",
+            "displayName": "Reverse",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUTVAL",
+            "type": "REAL",
+            "displayName": "OutVal"
+          },
+          {
+            "name": "ERROR",
+            "type": "REAL",
+            "displayName": "Error"
+          },
+          {
+            "name": "SATURATED",
+            "type": "BOOL",
+            "displayName": "Saturated"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "SAFEMIN",
+            "type": "REAL",
+            "displayName": "SafeMin"
+          },
+          {
+            "name": "SAFEMAX",
+            "type": "REAL",
+            "displayName": "SafeMax"
+          },
+          {
+            "name": "EFFDT",
+            "type": "REAL",
+            "displayName": "EffDt"
+          },
+          {
+            "name": "EFFKP",
+            "type": "REAL",
+            "displayName": "EffKp"
+          },
+          {
+            "name": "EFFKI",
+            "type": "REAL",
+            "displayName": "EffKi"
+          },
+          {
+            "name": "EFFKD",
+            "type": "REAL",
+            "displayName": "EffKd"
+          },
+          {
+            "name": "ERR",
+            "type": "REAL",
+            "displayName": "Err"
+          },
+          {
+            "name": "P_TERM",
+            "type": "REAL",
+            "displayName": "P_Term"
+          },
+          {
+            "name": "I_TERM",
+            "type": "REAL",
+            "displayName": "I_Term"
+          },
+          {
+            "name": "NEXTI",
+            "type": "REAL",
+            "displayName": "NextI"
+          },
+          {
+            "name": "D_TERM",
+            "type": "REAL",
+            "displayName": "D_Term"
+          },
+          {
+            "name": "UNSATOUT",
+            "type": "REAL",
+            "displayName": "UnsatOut"
+          },
+          {
+            "name": "CLAMPEDOUT",
+            "type": "REAL",
+            "displayName": "ClampedOut"
+          },
+          {
+            "name": "PREVPV",
+            "type": "REAL",
+            "displayName": "PrevPV"
+          },
+          {
+            "name": "INITIALIZED",
+            "type": "BOOL",
+            "displayName": "Initialized"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_SLOWPWM",
+        "displayName": "FB_SlowPWM",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "DUTY",
+            "type": "REAL",
+            "displayName": "Duty",
+            "initialValue": "0.0"
+          },
+          {
+            "name": "PERIODSEC",
+            "type": "REAL",
+            "displayName": "PeriodSec",
+            "initialValue": "4.0"
+          },
+          {
+            "name": "MINPULSESEC",
+            "type": "REAL",
+            "displayName": "MinPulseSec",
+            "initialValue": "0.2"
+          },
+          {
+            "name": "DTSEC",
+            "type": "REAL",
+            "displayName": "DtSec",
+            "initialValue": "0.05"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Q",
+            "type": "BOOL"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "EFFPERIOD",
+            "type": "REAL",
+            "displayName": "EffPeriod"
+          },
+          {
+            "name": "EFFMIN",
+            "type": "REAL",
+            "displayName": "EffMin"
+          },
+          {
+            "name": "EFFDT",
+            "type": "REAL",
+            "displayName": "EffDt"
+          },
+          {
+            "name": "EFFDUTY",
+            "type": "REAL",
+            "displayName": "EffDuty"
+          },
+          {
+            "name": "ONTIME",
+            "type": "REAL",
+            "displayName": "OnTime"
+          },
+          {
+            "name": "ELAPSED",
+            "type": "REAL",
+            "displayName": "Elapsed"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_STALLDETECT",
+        "displayName": "FB_StallDetect",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "CMD",
+            "type": "BOOL",
+            "displayName": "Cmd"
+          },
+          {
+            "name": "FEEDBACK",
+            "type": "BOOL",
+            "displayName": "Feedback"
+          },
+          {
+            "name": "PULSEMODE",
+            "type": "BOOL",
+            "displayName": "PulseMode",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "STARTUPIGNORE",
+            "type": "TIME",
+            "displayName": "StartupIgnore",
+            "initialValue": "T#0s"
+          },
+          {
+            "name": "TIMEOUT",
+            "type": "TIME",
+            "displayName": "Timeout",
+            "initialValue": "T#5s"
+          },
+          {
+            "name": "AUTORESET",
+            "type": "BOOL",
+            "displayName": "AutoReset",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "ACKRESET",
+            "type": "BOOL",
+            "displayName": "AckReset",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "SAFECMD",
+            "type": "BOOL",
+            "displayName": "SafeCmd"
+          },
+          {
+            "name": "FAULT",
+            "type": "BOOL",
+            "displayName": "Fault"
+          },
+          {
+            "name": "MONITORING",
+            "type": "BOOL",
+            "displayName": "Monitoring"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "R_FB",
+            "type": "R_TRIG",
+            "displayName": "R_Fb"
+          },
+          {
+            "name": "F_FB",
+            "type": "F_TRIG",
+            "displayName": "F_Fb"
+          },
+          {
+            "name": "R_ACK",
+            "type": "R_TRIG",
+            "displayName": "R_Ack"
+          },
+          {
+            "name": "T_START",
+            "type": "TON",
+            "displayName": "T_Start"
+          },
+          {
+            "name": "T_FAULT",
+            "type": "TON",
+            "displayName": "T_Fault"
+          },
+          {
+            "name": "MOVED",
+            "type": "BOOL",
+            "displayName": "Moved"
+          },
+          {
+            "name": "FAULTLATCH",
+            "type": "BOOL",
+            "displayName": "FaultLatch"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_STEPSEQ",
+        "displayName": "FB_StepSeq",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "displayName": "Reset",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "NEXTSTEP",
+            "type": "BOOL",
+            "displayName": "NextStep"
+          },
+          {
+            "name": "EDGEMODE",
+            "type": "BOOL",
+            "displayName": "EdgeMode",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "MAXSTEP",
+            "type": "INT",
+            "displayName": "MaxStep",
+            "initialValue": "5"
+          },
+          {
+            "name": "JUMPEN",
+            "type": "BOOL",
+            "displayName": "JumpEn",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "JUMPTARGET",
+            "type": "INT",
+            "displayName": "JumpTarget",
+            "initialValue": "0"
+          },
+          {
+            "name": "STEPTIMEOUT",
+            "type": "TIME",
+            "displayName": "StepTimeout",
+            "initialValue": "T#10s"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "STEP",
+            "type": "INT",
+            "displayName": "Step"
+          },
+          {
+            "name": "STEPENTERED",
+            "type": "BOOL",
+            "displayName": "StepEntered"
+          },
+          {
+            "name": "STEPTIMEOK",
+            "type": "BOOL",
+            "displayName": "StepTimeOK"
+          },
+          {
+            "name": "TIMEOUTFAULT",
+            "type": "BOOL",
+            "displayName": "TimeoutFault"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "R_NEXT",
+            "type": "R_TRIG",
+            "displayName": "R_Next"
+          },
+          {
+            "name": "R_JUMP",
+            "type": "R_TRIG",
+            "displayName": "R_Jump"
+          },
+          {
+            "name": "T_STEP",
+            "type": "TON",
+            "displayName": "T_Step"
+          },
+          {
+            "name": "CURSTEP",
+            "type": "INT",
+            "displayName": "CurStep"
+          },
+          {
+            "name": "PREVSTEP",
+            "type": "INT",
+            "displayName": "PrevStep"
+          },
+          {
+            "name": "CHANGED",
+            "type": "BOOL",
+            "displayName": "Changed"
+          },
+          {
+            "name": "LASTENTERED",
+            "type": "BOOL",
+            "displayName": "LastEntered"
+          },
+          {
+            "name": "FAULT",
+            "type": "BOOL",
+            "displayName": "Fault"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_TIMEWINDOW",
+        "displayName": "FB_TimeWindow",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "CURHOUR",
+            "type": "UINT",
+            "displayName": "CurHour",
+            "initialValue": "0"
+          },
+          {
+            "name": "CURMIN",
+            "type": "UINT",
+            "displayName": "CurMin",
+            "initialValue": "0"
+          },
+          {
+            "name": "CURDAY",
+            "type": "UINT",
+            "displayName": "CurDay",
+            "initialValue": "1"
+          },
+          {
+            "name": "STARTHOUR",
+            "type": "UINT",
+            "displayName": "StartHour",
+            "initialValue": "6"
+          },
+          {
+            "name": "STARTMIN",
+            "type": "UINT",
+            "displayName": "StartMin",
+            "initialValue": "0"
+          },
+          {
+            "name": "STOPHOUR",
+            "type": "UINT",
+            "displayName": "StopHour",
+            "initialValue": "22"
+          },
+          {
+            "name": "STOPMIN",
+            "type": "UINT",
+            "displayName": "StopMin",
+            "initialValue": "0"
+          },
+          {
+            "name": "USEDAYMASK",
+            "type": "BOOL",
+            "displayName": "UseDayMask",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "DAYMASK",
+            "type": "UINT",
+            "displayName": "DayMask",
+            "initialValue": "127"
+          },
+          {
+            "name": "FORCEON",
+            "type": "BOOL",
+            "displayName": "ForceOn",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "FORCEOFF",
+            "type": "BOOL",
+            "displayName": "ForceOff",
+            "initialValue": "FALSE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Q",
+            "type": "BOOL"
+          },
+          {
+            "name": "INWINDOW",
+            "type": "BOOL",
+            "displayName": "InWindow"
+          },
+          {
+            "name": "TIMEERR",
+            "type": "BOOL",
+            "displayName": "TimeErr"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "CURTOTAL",
+            "type": "UINT",
+            "displayName": "CurTotal"
+          },
+          {
+            "name": "STARTTOTAL",
+            "type": "UINT",
+            "displayName": "StartTotal"
+          },
+          {
+            "name": "STOPTOTAL",
+            "type": "UINT",
+            "displayName": "StopTotal"
+          },
+          {
+            "name": "CHECKDAY",
+            "type": "UINT",
+            "displayName": "CheckDay"
+          },
+          {
+            "name": "DAYDIV",
+            "type": "UINT",
+            "displayName": "DayDiv"
+          },
+          {
+            "name": "TIMEMATCH",
+            "type": "BOOL",
+            "displayName": "TimeMatch"
+          },
+          {
+            "name": "DAYMATCH",
+            "type": "BOOL",
+            "displayName": "DayMatch"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      },
+      {
+        "name": "FB_UNPACK8",
+        "displayName": "FB_Unpack8",
+        "inputs": [
+          {
+            "name": "ENABLE",
+            "type": "BOOL",
+            "displayName": "Enable",
+            "initialValue": "TRUE"
+          },
+          {
+            "name": "INREG",
+            "type": "UINT",
+            "displayName": "InReg"
+          },
+          {
+            "name": "USEHIGHBYTE",
+            "type": "BOOL",
+            "displayName": "UseHighByte",
+            "initialValue": "FALSE"
+          },
+          {
+            "name": "CLEARONDISABLE",
+            "type": "BOOL",
+            "displayName": "ClearOnDisable",
+            "initialValue": "TRUE"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "B0",
+            "type": "BOOL"
+          },
+          {
+            "name": "B1",
+            "type": "BOOL"
+          },
+          {
+            "name": "B2",
+            "type": "BOOL"
+          },
+          {
+            "name": "B3",
+            "type": "BOOL"
+          },
+          {
+            "name": "B4",
+            "type": "BOOL"
+          },
+          {
+            "name": "B5",
+            "type": "BOOL"
+          },
+          {
+            "name": "B6",
+            "type": "BOOL"
+          },
+          {
+            "name": "B7",
+            "type": "BOOL"
+          },
+          {
+            "name": "BYTEVAL",
+            "type": "UINT",
+            "displayName": "ByteVal"
+          },
+          {
+            "name": "ACTIVECOUNT",
+            "type": "UINT",
+            "displayName": "ActiveCount"
+          },
+          {
+            "name": "ANYON",
+            "type": "BOOL",
+            "displayName": "AnyOn"
+          }
+        ],
+        "inouts": [],
+        "locals": [
+          {
+            "name": "WORK",
+            "type": "UINT",
+            "displayName": "Work"
+          },
+          {
+            "name": "CNT",
+            "type": "UINT",
+            "displayName": "Cnt"
+          }
+        ],
+        "methods": [],
+        "properties": []
+      }
+    ],
+    "interfaces": [],
+    "types": [],
+    "globals": [],
+    "headers": [],
+    "isBuiltin": false,
+    "sourceFiles": [
+      "FB_AlarmLatch.st",
+      "FB_AnalogScaleFilter.st",
+      "FB_AnalogToServo.st",
+      "FB_BlinkPattern.st",
+      "FB_ButtonCtrl.st",
+      "FB_CommWatchdog.st",
+      "FB_FlowTotalizer.st",
+      "FB_HysteresisRelay.st",
+      "FB_LeadLag2.st",
+      "FB_LinearLUT5.st",
+      "FB_Median3.st",
+      "FB_MotorHBridge.st",
+      "FB_MotorPwmBoost.st",
+      "FB_Pack8.st",
+      "FB_QuadEncoder.st",
+      "FB_RampGen.st",
+      "FB_RuntimeCounter.st",
+      "FB_SensorDiag.st",
+      "FB_SimplePID.st",
+      "FB_SlowPWM.st",
+      "FB_StallDetect.st",
+      "FB_StepSeq.st",
+      "FB_TimeWindow.st",
+      "FB_Unpack8.st"
+    ],
+    "description": "Lightweight IEC 61131-3 ST function block library (24 blocks) for OpenPLC on microcontrollers (ESP32, RP2040, STM32, Arduino).",
+    "displayName": "uPLC-Core"
+  },
+  "chunks": [
+    {
+      "name": "FB_ALARMLATCH",
+      "kind": "functionBlock",
+      "header": "class FB_ALARMLATCH {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL FAULTIN;\n    IEC_TIME ONDELAY;\n    IEC_BOOL AUTORESET;\n    IEC_BOOL ACK;\n    // Outputs\n    IEC_BOOL ALARMACTIVE;\n    IEC_BOOL ALARMLATCHED;\n    IEC_BOOL UNACKED;\n    IEC_BOOL NEWALARMPULSE;\n    // Local variables\n    TON T_DELAY;\n    R_TRIG R_ALARM;\n    R_TRIG R_ACK;\n    IEC_BOOL LATCHED;\n    IEC_BOOL ACKED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_ALARMLATCH();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_ALARMLATCH() = default;\n};\n",
+      "cpp": "FB_ALARMLATCH::FB_ALARMLATCH()\n    : ENABLE(true), ONDELAY(500000000LL), AUTORESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_ALARMLATCH::operator()() {\n    T_DELAY.IN = iec_bool_and(ENABLE, FAULTIN);\n    T_DELAY.PT = ONDELAY;\n    T_DELAY();\n    T_DELAY.ENO = true;\n    R_ALARM.CLK = T_DELAY.Q;\n    R_ALARM();\n    R_ALARM.ENO = true;\n    R_ACK.CLK = ACK;\n    R_ACK();\n    R_ACK.ENO = true;\n    NEWALARMPULSE = false;\n    if (!ENABLE) {\n        LATCHED = false;\n        ACKED = false;\n    } else {\n        if (R_ALARM.Q) {\n            LATCHED = true;\n            ACKED = false;\n            NEWALARMPULSE = true;\n        }\n        if (R_ACK.Q) {\n            ACKED = true;\n        }\n        if (iec_bool_and((!T_DELAY.Q), (iec_bool_or(ACKED, AUTORESET)))) {\n            LATCHED = false;\n            ACKED = false;\n        }\n    }\n    ALARMACTIVE = T_DELAY.Q;\n    ALARMLATCHED = LATCHED;\n    UNACKED = iec_bool_and(LATCHED, (!ACKED));\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_ANALOGSCALEFILTER",
+      "kind": "functionBlock",
+      "header": "class FB_ANALOGSCALEFILTER {\npublic:\n    // Inputs\n    IEC_UINT RAWVAL;\n    IEC_REAL RAWMIN;\n    IEC_REAL RAWMAX;\n    IEC_REAL ENGMIN;\n    IEC_REAL ENGMAX;\n    IEC_REAL ALPHA;\n    IEC_BOOL CLAMP;\n    IEC_BOOL RESET;\n    // Outputs\n    IEC_REAL OUTVAL;\n    IEC_REAL PERCENT;\n    IEC_BOOL ERROR;\n    // Local variables\n    IEC_REAL RAWF;\n    IEC_REAL NORM;\n    IEC_REAL FILTNORM;\n    IEC_REAL EFFALPHA;\n    IEC_BOOL INITIALIZED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_ANALOGSCALEFILTER();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_ANALOGSCALEFILTER() = default;\n};\n",
+      "cpp": "FB_ANALOGSCALEFILTER::FB_ANALOGSCALEFILTER()\n    : RAWMIN(0.0), RAWMAX(4095.0), ENGMIN(0.0), ENGMAX(100.0), ALPHA(0.2), CLAMP(true), RESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_ANALOGSCALEFILTER::operator()() {\n    if (RAWMAX == RAWMIN) {\n        ERROR = true;\n    } else {\n        ERROR = false;\n        RAWF = TO_REAL(RAWVAL);\n        NORM = (RAWF - RAWMIN) / (RAWMAX - RAWMIN);\n        if (CLAMP) {\n            if (NORM < 0.0f) {\n                NORM = 0.0f;\n            } else if (NORM > 1.0f) {\n                NORM = 1.0f;\n            }\n        }\n        if (ALPHA < 0.0f) {\n            EFFALPHA = 0.0f;\n        } else if (ALPHA > 1.0f) {\n            EFFALPHA = 1.0f;\n        } else {\n            EFFALPHA = ALPHA;\n        }\n        if (iec_bool_or((!INITIALIZED), RESET)) {\n            FILTNORM = NORM;\n            INITIALIZED = true;\n        } else {\n            FILTNORM = FILTNORM + EFFALPHA * (NORM - FILTNORM);\n        }\n        PERCENT = FILTNORM * 100.0f;\n        OUTVAL = ENGMIN + FILTNORM * (ENGMAX - ENGMIN);\n    }\n}\n",
+      "deps": []
+    },
+    {
+      "name": "FB_ANALOGTOSERVO",
+      "kind": "functionBlock",
+      "header": "class FB_ANALOGTOSERVO {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_REAL ANGLEDEG;\n    IEC_REAL HOMEDEG;\n    IEC_BOOL OFFONDISABLE;\n    IEC_REAL MINDEG;\n    IEC_REAL MAXDEG;\n    IEC_REAL MINPULSEMS;\n    IEC_REAL MAXPULSEMS;\n    IEC_REAL PWMFREQHZ;\n    IEC_UINT PWMMAXRAW;\n    IEC_BOOL INVERT;\n    // Outputs\n    IEC_UINT PWMOUT;\n    IEC_BOOL CLAMPED;\n    IEC_BOOL ERROR;\n    // Local variables\n    IEC_REAL PERIODMS;\n    IEC_REAL EFFMAXPULSE;\n    IEC_REAL TARGETDEG;\n    IEC_REAL EFFANGLE;\n    IEC_REAL NORM;\n    IEC_REAL PULSEMS;\n    IEC_REAL DUTY;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_ANALOGTOSERVO();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_ANALOGTOSERVO() = default;\n};\n",
+      "cpp": "FB_ANALOGTOSERVO::FB_ANALOGTOSERVO()\n    : ENABLE(true), ANGLEDEG(90.0), HOMEDEG(90.0), OFFONDISABLE(true), MINDEG(0.0), MAXDEG(180.0), MINPULSEMS(0.5), MAXPULSEMS(2.5), PWMFREQHZ(50.0), PWMMAXRAW(65535), INVERT(false)\n{\n    // Initialize variables\n}\n\nvoid FB_ANALOGTOSERVO::operator()() {\n    if (iec_bool_or(iec_bool_or(iec_bool_or((PWMFREQHZ <= 0.0f), (MAXDEG <= MINDEG)), (MINPULSEMS < 0.0f)), (MAXPULSEMS <= MINPULSEMS))) {\n        ERROR = true;\n        CLAMPED = false;\n        PWMOUT = 0;\n    } else {\n        PERIODMS = 1000.0f / PWMFREQHZ;\n        if (MINPULSEMS >= PERIODMS) {\n            ERROR = true;\n            CLAMPED = false;\n            PWMOUT = 0;\n        } else {\n            ERROR = false;\n            if (iec_bool_and((!ENABLE), OFFONDISABLE)) {\n                CLAMPED = false;\n                PWMOUT = 0;\n            } else {\n                if (ENABLE) {\n                    TARGETDEG = ANGLEDEG;\n                } else {\n                    TARGETDEG = HOMEDEG;\n                }\n                if (TARGETDEG < MINDEG) {\n                    EFFANGLE = MINDEG;\n                    CLAMPED = true;\n                } else if (TARGETDEG > MAXDEG) {\n                    EFFANGLE = MAXDEG;\n                    CLAMPED = true;\n                } else {\n                    EFFANGLE = TARGETDEG;\n                    CLAMPED = false;\n                }\n                EFFMAXPULSE = MAXPULSEMS;\n                if (EFFMAXPULSE > PERIODMS) {\n                    EFFMAXPULSE = PERIODMS;\n                }\n                NORM = (EFFANGLE - MINDEG) / (MAXDEG - MINDEG);\n                if (INVERT) {\n                    NORM = 1.0f - NORM;\n                }\n                PULSEMS = MINPULSEMS + NORM * (EFFMAXPULSE - MINPULSEMS);\n                DUTY = PULSEMS / PERIODMS;\n                if (DUTY < 0.0f) {\n                    DUTY = 0.0f;\n                } else if (DUTY > 1.0f) {\n                    DUTY = 1.0f;\n                }\n                PWMOUT = TO_UINT(DUTY * TO_REAL(PWMMAXRAW));\n            }\n        }\n    }\n}\n",
+      "deps": []
+    },
+    {
+      "name": "FB_BLINKPATTERN",
+      "kind": "functionBlock",
+      "header": "class FB_BLINKPATTERN {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_TIME TIMEON;\n    IEC_TIME TIMEOFF;\n    // Outputs\n    IEC_BOOL Q;\n    // Local variables\n    IEC_BOOL OUTSTATE;\n    TON T_ON;\n    TON T_OFF;\n    R_TRIG R_EN;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_BLINKPATTERN();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_BLINKPATTERN() = default;\n};\n",
+      "cpp": "FB_BLINKPATTERN::FB_BLINKPATTERN()\n    : TIMEON(500000000LL), TIMEOFF(500000000LL)\n{\n    // Initialize variables\n}\n\nvoid FB_BLINKPATTERN::operator()() {\n    R_EN.CLK = ENABLE;\n    R_EN();\n    R_EN.ENO = true;\n    if (!ENABLE) {\n        OUTSTATE = false;\n        T_ON.IN = false;\n        T_ON.PT = TIMEON;\n        T_ON();\n        T_ON.ENO = true;\n        T_OFF.IN = false;\n        T_OFF.PT = TIMEOFF;\n        T_OFF();\n        T_OFF.ENO = true;\n    } else {\n        if (R_EN.Q) {\n            OUTSTATE = true;\n        }\n        T_ON.IN = OUTSTATE;\n        T_ON.PT = TIMEON;\n        T_ON();\n        T_ON.ENO = true;\n        T_OFF.IN = !OUTSTATE;\n        T_OFF.PT = TIMEOFF;\n        T_OFF();\n        T_OFF.ENO = true;\n        if (iec_bool_and(OUTSTATE, T_ON.Q)) {\n            OUTSTATE = false;\n        } else if (iec_bool_and((!OUTSTATE), T_OFF.Q)) {\n            OUTSTATE = true;\n        }\n    }\n    Q = OUTSTATE;\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_BUTTONCTRL",
+      "kind": "functionBlock",
+      "header": "class FB_BUTTONCTRL {\npublic:\n    // Inputs\n    IEC_BOOL BTNIN;\n    IEC_TIME DEBOUNCETIME;\n    IEC_TIME LONGPRESSTIME;\n    // Outputs\n    IEC_BOOL STATE;\n    IEC_BOOL SHORTPULSE;\n    IEC_BOOL LONGPULSE;\n    IEC_BOOL LONGACTIVE;\n    // Local variables\n    TON T_ON;\n    TON T_OFF;\n    TON T_LONG;\n    R_TRIG R_BTN;\n    F_TRIG F_BTN;\n    R_TRIG R_LONG;\n    IEC_BOOL CLEANSTATE;\n    IEC_BOOL LONGLATCH;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_BUTTONCTRL();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_BUTTONCTRL() = default;\n};\n",
+      "cpp": "FB_BUTTONCTRL::FB_BUTTONCTRL()\n    : DEBOUNCETIME(30000000LL), LONGPRESSTIME(1000000000LL)\n{\n    // Initialize variables\n}\n\nvoid FB_BUTTONCTRL::operator()() {\n    T_ON.IN = BTNIN;\n    T_ON.PT = DEBOUNCETIME;\n    T_ON();\n    T_ON.ENO = true;\n    T_OFF.IN = !BTNIN;\n    T_OFF.PT = DEBOUNCETIME;\n    T_OFF();\n    T_OFF.ENO = true;\n    if (T_ON.Q) {\n        CLEANSTATE = true;\n    } else if (T_OFF.Q) {\n        CLEANSTATE = false;\n    }\n    R_BTN.CLK = CLEANSTATE;\n    R_BTN();\n    R_BTN.ENO = true;\n    F_BTN.CLK = CLEANSTATE;\n    F_BTN();\n    F_BTN.ENO = true;\n    T_LONG.IN = CLEANSTATE;\n    T_LONG.PT = LONGPRESSTIME;\n    T_LONG();\n    T_LONG.ENO = true;\n    R_LONG.CLK = T_LONG.Q;\n    R_LONG();\n    R_LONG.ENO = true;\n    SHORTPULSE = false;\n    LONGPULSE = false;\n    if (R_BTN.Q) {\n        LONGLATCH = false;\n    }\n    if (R_LONG.Q) {\n        LONGLATCH = true;\n        LONGPULSE = true;\n    }\n    if (iec_bool_and(F_BTN.Q, !LONGLATCH)) {\n        SHORTPULSE = true;\n    }\n    STATE = CLEANSTATE;\n    LONGACTIVE = iec_bool_and(LONGLATCH, CLEANSTATE);\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "F_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_COMMWATCHDOG",
+      "kind": "functionBlock",
+      "header": "class FB_COMMWATCHDOG {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL HEARTBEAT;\n    IEC_TIME TIMEOUT;\n    IEC_BOOL AUTORECOVER;\n    IEC_BOOL ACKRESET;\n    // Outputs\n    IEC_BOOL COMMOK;\n    IEC_BOOL FAULT;\n    IEC_BOOL SAFEMODE;\n    // Local variables\n    R_TRIG R_HB;\n    F_TRIG F_HB;\n    IEC_BOOL ALIVE;\n    IEC_BOOL FAULTLATCH;\n    TON T_TIMEOUT;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_COMMWATCHDOG();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_COMMWATCHDOG() = default;\n};\n",
+      "cpp": "FB_COMMWATCHDOG::FB_COMMWATCHDOG()\n    : ENABLE(true), TIMEOUT(5000000000LL), AUTORECOVER(true), ACKRESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_COMMWATCHDOG::operator()() {\n    R_HB.CLK = HEARTBEAT;\n    R_HB();\n    R_HB.ENO = true;\n    F_HB.CLK = HEARTBEAT;\n    F_HB();\n    F_HB.ENO = true;\n    ALIVE = iec_bool_or(R_HB.Q, F_HB.Q);\n    T_TIMEOUT.IN = iec_bool_and(ENABLE, (!ALIVE));\n    T_TIMEOUT.PT = TIMEOUT;\n    T_TIMEOUT();\n    T_TIMEOUT.ENO = true;\n    if (!ENABLE) {\n        FAULTLATCH = false;\n    } else if (T_TIMEOUT.Q) {\n        FAULTLATCH = true;\n    } else if (iec_bool_or(ACKRESET, (iec_bool_and(AUTORECOVER, ALIVE)))) {\n        FAULTLATCH = false;\n    }\n    FAULT = FAULTLATCH;\n    SAFEMODE = iec_bool_or(FAULTLATCH, (!ENABLE));\n    COMMOK = iec_bool_and(ENABLE, (!FAULTLATCH));\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "F_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_FLOWTOTALIZER",
+      "kind": "functionBlock",
+      "header": "class FB_FLOWTOTALIZER {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL USEPULSEMODE;\n    IEC_BOOL PULSEIN;\n    IEC_REAL UNITSPERPULSE;\n    IEC_REAL RATEPERMIN;\n    IEC_REAL DTSEC;\n    IEC_REAL BATCHTARGET;\n    IEC_BOOL RESETBATCH;\n    IEC_BOOL RESETTOTAL;\n    // Outputs\n    IEC_REAL TOTALVAL;\n    IEC_REAL BATCHVAL;\n    IEC_REAL REMAINING;\n    IEC_BOOL BATCHDONE;\n    IEC_UDINT PULSECOUNT;\n    // Local variables\n    R_TRIG R_PULSE;\n    R_TRIG R_RESETBATCH;\n    R_TRIG R_RESETTOTAL;\n    IEC_REAL TOT;\n    IEC_REAL BAT;\n    IEC_UDINT PULSES;\n    IEC_REAL DELTA;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_FLOWTOTALIZER();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_FLOWTOTALIZER() = default;\n};\n",
+      "cpp": "FB_FLOWTOTALIZER::FB_FLOWTOTALIZER()\n    : ENABLE(true), USEPULSEMODE(true), PULSEIN(false), UNITSPERPULSE(1.0), RATEPERMIN(0.0), DTSEC(0.05), BATCHTARGET(0.0), RESETBATCH(false), RESETTOTAL(false)\n{\n    // Initialize variables\n}\n\nvoid FB_FLOWTOTALIZER::operator()() {\n    R_PULSE.CLK = PULSEIN;\n    R_PULSE();\n    R_PULSE.ENO = true;\n    R_RESETBATCH.CLK = RESETBATCH;\n    R_RESETBATCH();\n    R_RESETBATCH.ENO = true;\n    R_RESETTOTAL.CLK = RESETTOTAL;\n    R_RESETTOTAL();\n    R_RESETTOTAL.ENO = true;\n    if (R_RESETTOTAL.Q) {\n        TOT = 0.0f;\n        BAT = 0.0f;\n        PULSES = 0;\n    } else if (R_RESETBATCH.Q) {\n        BAT = 0.0f;\n    } else if (ENABLE) {\n        DELTA = 0.0f;\n        if (USEPULSEMODE) {\n            if (R_PULSE.Q) {\n                DELTA = ABS(UNITSPERPULSE);\n                PULSES = PULSES + 1;\n            }\n        } else {\n            if (RATEPERMIN > 0.0f) {\n                DELTA = RATEPERMIN * (ABS(DTSEC) / 60.0f);\n            }\n        }\n        TOT = TOT + DELTA;\n        BAT = BAT + DELTA;\n    }\n    TOTALVAL = TOT;\n    BATCHVAL = BAT;\n    PULSECOUNT = PULSES;\n    if (BATCHTARGET > 0.0f) {\n        if (BAT >= BATCHTARGET) {\n            BATCHDONE = true;\n            REMAINING = 0.0f;\n        } else {\n            BATCHDONE = false;\n            REMAINING = BATCHTARGET - BAT;\n        }\n    } else {\n        BATCHDONE = false;\n        REMAINING = 0.0f;\n    }\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        }
+      ]
+    },
+    {
+      "name": "FB_HYSTERESISRELAY",
+      "kind": "functionBlock",
+      "header": "class FB_HYSTERESISRELAY {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_REAL PV;\n    IEC_REAL SP;\n    IEC_REAL HYST;\n    IEC_BOOL COOLMODE;\n    IEC_TIME MINONTIME;\n    IEC_TIME MINOFFTIME;\n    // Outputs\n    IEC_BOOL Q;\n    // Local variables\n    IEC_REAL HALFH;\n    IEC_BOOL REQON;\n    IEC_BOOL REQOFF;\n    IEC_BOOL OUTSTATE;\n    TON T_MINON;\n    TON T_MINOFF;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_HYSTERESISRELAY();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_HYSTERESISRELAY() = default;\n};\n",
+      "cpp": "FB_HYSTERESISRELAY::FB_HYSTERESISRELAY()\n    : ENABLE(true), HYST(1.0), COOLMODE(false), MINONTIME(5000000000LL), MINOFFTIME(5000000000LL)\n{\n    // Initialize variables\n}\n\nvoid FB_HYSTERESISRELAY::operator()() {\n    HALFH = ABS(HYST) * 0.5f;\n    T_MINON.IN = OUTSTATE;\n    T_MINON.PT = MINONTIME;\n    T_MINON();\n    T_MINON.ENO = true;\n    T_MINOFF.IN = !OUTSTATE;\n    T_MINOFF.PT = MINOFFTIME;\n    T_MINOFF();\n    T_MINOFF.ENO = true;\n    if (!COOLMODE) {\n        REQON = (PV <= (SP - HALFH));\n        REQOFF = (PV >= (SP + HALFH));\n    } else {\n        REQON = (PV >= (SP + HALFH));\n        REQOFF = (PV <= (SP - HALFH));\n    }\n    if (!ENABLE) {\n        OUTSTATE = false;\n    } else if (iec_bool_and(iec_bool_and((!OUTSTATE), REQON), T_MINOFF.Q)) {\n        OUTSTATE = true;\n    } else if (iec_bool_and(iec_bool_and(OUTSTATE, REQOFF), T_MINON.Q)) {\n        OUTSTATE = false;\n    }\n    Q = OUTSTATE;\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        },
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        }
+      ]
+    },
+    {
+      "name": "FB_LEADLAG2",
+      "kind": "functionBlock",
+      "header": "class FB_LEADLAG2 {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL CMDRUN;\n    IEC_BOOL BOOSTREQ;\n    IEC_BOOL FAULT1;\n    IEC_BOOL FAULT2;\n    IEC_BOOL AUTOSWAP;\n    IEC_BOOL SWAPPULSE;\n    // Outputs\n    IEC_BOOL RUN1;\n    IEC_BOOL RUN2;\n    IEC_INT LEADUNIT;\n    IEC_BOOL BOTHFAULT;\n    // Local variables\n    IEC_INT CURLEAD;\n    IEC_BOOL OUT1;\n    IEC_BOOL OUT2;\n    IEC_BOOL FIRSTRUNDONE;\n    R_TRIG R_CMD;\n    R_TRIG R_SWAP;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_LEADLAG2();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_LEADLAG2() = default;\n};\n",
+      "cpp": "FB_LEADLAG2::FB_LEADLAG2()\n    : ENABLE(true), BOOSTREQ(false), FAULT1(false), FAULT2(false), AUTOSWAP(true), SWAPPULSE(false)\n{\n    // Initialize variables\n}\n\nvoid FB_LEADLAG2::operator()() {\n    if (iec_bool_and((CURLEAD != 1), (CURLEAD != 2))) {\n        CURLEAD = 1;\n    }\n    R_CMD.CLK = CMDRUN;\n    R_CMD();\n    R_CMD.ENO = true;\n    R_SWAP.CLK = SWAPPULSE;\n    R_SWAP();\n    R_SWAP.ENO = true;\n    if (R_SWAP.Q) {\n        if (CURLEAD == 1) {\n            CURLEAD = 2;\n        } else {\n            CURLEAD = 1;\n        }\n    } else if (iec_bool_and(iec_bool_and(R_CMD.Q, AUTOSWAP), FIRSTRUNDONE)) {\n        if (CURLEAD == 1) {\n            CURLEAD = 2;\n        } else {\n            CURLEAD = 1;\n        }\n    }\n    if (R_CMD.Q) {\n        FIRSTRUNDONE = true;\n    }\n    if (iec_bool_and(iec_bool_and((CURLEAD == 1), FAULT1), (!FAULT2))) {\n        CURLEAD = 2;\n    } else if (iec_bool_and(iec_bool_and((CURLEAD == 2), FAULT2), (!FAULT1))) {\n        CURLEAD = 1;\n    }\n    BOTHFAULT = iec_bool_and(FAULT1, FAULT2);\n    OUT1 = false;\n    OUT2 = false;\n    if (iec_bool_and(iec_bool_and(ENABLE, CMDRUN), (!BOTHFAULT))) {\n        if (CURLEAD == 1) {\n            OUT1 = !FAULT1;\n            if (iec_bool_or(BOOSTREQ, FAULT1)) {\n                OUT2 = !FAULT2;\n            }\n        } else {\n            OUT2 = !FAULT2;\n            if (iec_bool_or(BOOSTREQ, FAULT2)) {\n                OUT1 = !FAULT1;\n            }\n        }\n    }\n    RUN1 = OUT1;\n    RUN2 = OUT2;\n    LEADUNIT = CURLEAD;\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        }
+      ]
+    },
+    {
+      "name": "FB_LINEARLUT5",
+      "kind": "functionBlock",
+      "header": "class FB_LINEARLUT5 {\npublic:\n    // Inputs\n    IEC_REAL INX;\n    IEC_REAL X0;\n    IEC_REAL X1;\n    IEC_REAL X2;\n    IEC_REAL X3;\n    IEC_REAL X4;\n    IEC_REAL Y0;\n    IEC_REAL Y1;\n    IEC_REAL Y2;\n    IEC_REAL Y3;\n    IEC_REAL Y4;\n    IEC_BOOL CLAMP;\n    // Outputs\n    IEC_REAL OUTY;\n    IEC_BOOL OUTOFRANGE;\n    IEC_BOOL ERROR;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_LINEARLUT5();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_LINEARLUT5() = default;\n};\n",
+      "cpp": "FB_LINEARLUT5::FB_LINEARLUT5()\n    : X0(0.0), X1(1024.0), X2(2048.0), X3(3072.0), X4(4095.0), Y0(0.0), Y1(25.0), Y2(50.0), Y3(75.0), Y4(100.0), CLAMP(true)\n{\n    // Initialize variables\n}\n\nvoid FB_LINEARLUT5::operator()() {\n    if (NOT(iec_bool_and(iec_bool_and(iec_bool_and((X0 < X1), (X1 < X2)), (X2 < X3)), (X3 < X4)))) {\n        ERROR = true;\n        OUTOFRANGE = false;\n        OUTY = 0.0f;\n    } else {\n        ERROR = false;\n        OUTOFRANGE = iec_bool_or((INX < X0), (INX > X4));\n        if (INX <= X0) {\n            if (CLAMP) {\n                OUTY = Y0;\n            } else {\n                OUTY = Y0 + ((INX - X0) / (X1 - X0)) * (Y1 - Y0);\n            }\n        } else if (INX <= X1) {\n            OUTY = Y0 + ((INX - X0) / (X1 - X0)) * (Y1 - Y0);\n        } else if (INX <= X2) {\n            OUTY = Y1 + ((INX - X1) / (X2 - X1)) * (Y2 - Y1);\n        } else if (INX <= X3) {\n            OUTY = Y2 + ((INX - X2) / (X3 - X2)) * (Y3 - Y2);\n        } else if (INX <= X4) {\n            OUTY = Y3 + ((INX - X3) / (X4 - X3)) * (Y4 - Y3);\n        } else {\n            if (CLAMP) {\n                OUTY = Y4;\n            } else {\n                OUTY = Y3 + ((INX - X3) / (X4 - X3)) * (Y4 - Y3);\n            }\n        }\n    }\n}\n",
+      "deps": [
+        {
+          "library": "iec-std-functions",
+          "name": "NOT"
+        }
+      ]
+    },
+    {
+      "name": "FB_MEDIAN3",
+      "kind": "functionBlock",
+      "header": "class FB_MEDIAN3 {\npublic:\n    // Inputs\n    IEC_REAL INVAL;\n    IEC_BOOL RESET;\n    // Outputs\n    IEC_REAL OUTVAL;\n    // Local variables\n    IEC_REAL S0;\n    IEC_REAL S1;\n    IEC_REAL S2;\n    IEC_BOOL INITIALIZED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_MEDIAN3();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_MEDIAN3() = default;\n};\n",
+      "cpp": "FB_MEDIAN3::FB_MEDIAN3()\n    : RESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_MEDIAN3::operator()() {\n    if (iec_bool_or((!INITIALIZED), RESET)) {\n        S0 = INVAL;\n        S1 = INVAL;\n        S2 = INVAL;\n        INITIALIZED = true;\n    } else {\n        S2 = S1;\n        S1 = S0;\n        S0 = INVAL;\n    }\n    if (iec_bool_and((S0 >= S1), (S0 >= S2))) {\n        if (S1 >= S2) {\n            OUTVAL = S1;\n        } else {\n            OUTVAL = S2;\n        }\n    } else if (iec_bool_and((S1 >= S0), (S1 >= S2))) {\n        if (S0 >= S2) {\n            OUTVAL = S0;\n        } else {\n            OUTVAL = S2;\n        }\n    } else {\n        if (S0 >= S1) {\n            OUTVAL = S0;\n        } else {\n            OUTVAL = S1;\n        }\n    }\n}\n",
+      "deps": []
+    },
+    {
+      "name": "FB_MOTORHBRIDGE",
+      "kind": "functionBlock",
+      "header": "class FB_MOTORHBRIDGE {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL CMDFWD;\n    IEC_BOOL CMDREV;\n    IEC_BOOL LIMITFWD;\n    IEC_BOOL LIMITREV;\n    IEC_REAL SPEEDPCT;\n    IEC_UINT MAXPWMRAW;\n    IEC_TIME DEADTIME;\n    IEC_BOOL BRAKEONSTOP;\n    // Outputs\n    IEC_BOOL OUTFWD;\n    IEC_BOOL OUTREV;\n    IEC_UINT PWMOUT;\n    IEC_INT DIRECTION;\n    IEC_BOOL SWITCHING;\n    IEC_BOOL CONFLICTERR;\n    // Local variables\n    IEC_INT TARGETDIR;\n    IEC_INT CURDIR;\n    IEC_INT LASTACTIVEDIR;\n    TON T_IDLE;\n    IEC_REAL EFFSPEED;\n    IEC_BOOL ISSWITCHING;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_MOTORHBRIDGE();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_MOTORHBRIDGE() = default;\n};\n",
+      "cpp": "FB_MOTORHBRIDGE::FB_MOTORHBRIDGE()\n    : ENABLE(true), LIMITFWD(false), LIMITREV(false), SPEEDPCT(100.0), MAXPWMRAW(65535), DEADTIME(200000000LL), BRAKEONSTOP(false)\n{\n    // Initialize variables\n}\n\nvoid FB_MOTORHBRIDGE::operator()() {\n    T_IDLE.IN = (CURDIR == 0);\n    T_IDLE.PT = DEADTIME;\n    T_IDLE();\n    T_IDLE.ENO = true;\n    CONFLICTERR = iec_bool_and(CMDFWD, CMDREV);\n    ISSWITCHING = false;\n    if (iec_bool_or((!ENABLE), CONFLICTERR)) {\n        TARGETDIR = 0;\n    } else if (iec_bool_and(CMDFWD, (!LIMITFWD))) {\n        TARGETDIR = 1;\n    } else if (iec_bool_and(CMDREV, (!LIMITREV))) {\n        TARGETDIR = -1;\n    } else {\n        TARGETDIR = 0;\n    }\n    if (TARGETDIR == 0) {\n        CURDIR = 0;\n    } else if (CURDIR == TARGETDIR) {\n        CURDIR = TARGETDIR;\n    } else if (CURDIR != 0) {\n        CURDIR = 0;\n        ISSWITCHING = true;\n    } else {\n        if (iec_bool_or(iec_bool_or((LASTACTIVEDIR == 0), (TARGETDIR == LASTACTIVEDIR)), T_IDLE.Q)) {\n            CURDIR = TARGETDIR;\n            LASTACTIVEDIR = TARGETDIR;\n        } else {\n            ISSWITCHING = true;\n        }\n    }\n    if (SPEEDPCT < 0.0f) {\n        EFFSPEED = 0.0f;\n    } else if (SPEEDPCT > 100.0f) {\n        EFFSPEED = 100.0f;\n    } else {\n        EFFSPEED = SPEEDPCT;\n    }\n    if (CURDIR == 1) {\n        OUTFWD = true;\n        OUTREV = false;\n        PWMOUT = TO_UINT((EFFSPEED / 100.0f) * TO_REAL(MAXPWMRAW));\n    } else if (CURDIR == -1) {\n        OUTFWD = false;\n        OUTREV = true;\n        PWMOUT = TO_UINT((EFFSPEED / 100.0f) * TO_REAL(MAXPWMRAW));\n    } else if (iec_bool_and(iec_bool_and(iec_bool_and(BRAKEONSTOP, ENABLE), (!CONFLICTERR)), (!ISSWITCHING))) {\n        OUTFWD = true;\n        OUTREV = true;\n        PWMOUT = MAXPWMRAW;\n    } else {\n        OUTFWD = false;\n        OUTREV = false;\n        PWMOUT = 0;\n    }\n    DIRECTION = CURDIR;\n    SWITCHING = ISSWITCHING;\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_MOTORPWMBOOST",
+      "kind": "functionBlock",
+      "header": "class FB_MOTORPWMBOOST {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_REAL SPEEDPCT;\n    IEC_REAL DEADBANDPCT;\n    IEC_REAL MINRUNPCT;\n    IEC_REAL KICKPCT;\n    IEC_TIME KICKTIME;\n    IEC_UINT MAXPWMRAW;\n    // Outputs\n    IEC_UINT PWMOUT;\n    IEC_REAL EFFECTIVEPCT;\n    IEC_BOOL RUNNING;\n    IEC_BOOL KICKACTIVE;\n    // Local variables\n    IEC_REAL EFFSPEED;\n    IEC_REAL EFFDEAD;\n    IEC_REAL EFFMIN;\n    IEC_REAL EFFKICK;\n    IEC_REAL NORM;\n    IEC_REAL SCALEDPCT;\n    IEC_REAL OUTPCT;\n    IEC_BOOL REQRUN;\n    IEC_BOOL KICKING;\n    R_TRIG R_RUN;\n    TON T_KICK;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_MOTORPWMBOOST();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_MOTORPWMBOOST() = default;\n};\n",
+      "cpp": "FB_MOTORPWMBOOST::FB_MOTORPWMBOOST()\n    : ENABLE(true), SPEEDPCT(0.0), DEADBANDPCT(1.0), MINRUNPCT(30.0), KICKPCT(100.0), KICKTIME(250000000LL), MAXPWMRAW(65535)\n{\n    // Initialize variables\n}\n\nvoid FB_MOTORPWMBOOST::operator()() {\n    if (SPEEDPCT < 0.0f) {\n        EFFSPEED = 0.0f;\n    } else if (SPEEDPCT > 100.0f) {\n        EFFSPEED = 100.0f;\n    } else {\n        EFFSPEED = SPEEDPCT;\n    }\n    if (DEADBANDPCT < 0.0f) {\n        EFFDEAD = 0.0f;\n    } else if (DEADBANDPCT > 99.0f) {\n        EFFDEAD = 99.0f;\n    } else {\n        EFFDEAD = DEADBANDPCT;\n    }\n    if (MINRUNPCT < 0.0f) {\n        EFFMIN = 0.0f;\n    } else if (MINRUNPCT > 100.0f) {\n        EFFMIN = 100.0f;\n    } else {\n        EFFMIN = MINRUNPCT;\n    }\n    if (KICKPCT < 0.0f) {\n        EFFKICK = 0.0f;\n    } else if (KICKPCT > 100.0f) {\n        EFFKICK = 100.0f;\n    } else {\n        EFFKICK = KICKPCT;\n    }\n    REQRUN = iec_bool_and(ENABLE, (EFFSPEED > EFFDEAD));\n    R_RUN.CLK = REQRUN;\n    R_RUN();\n    R_RUN.ENO = true;\n    if (!REQRUN) {\n        KICKING = false;\n    } else if (iec_bool_and(R_RUN.Q, (KICKTIME > 0LL))) {\n        KICKING = true;\n    }\n    T_KICK.IN = KICKING;\n    T_KICK.PT = KICKTIME;\n    T_KICK();\n    T_KICK.ENO = true;\n    if (T_KICK.Q) {\n        KICKING = false;\n    }\n    if (!REQRUN) {\n        OUTPCT = 0.0f;\n    } else if (KICKING) {\n        OUTPCT = EFFKICK;\n    } else {\n        NORM = (EFFSPEED - EFFDEAD) / (100.0f - EFFDEAD);\n        SCALEDPCT = EFFMIN + NORM * (100.0f - EFFMIN);\n        if (SCALEDPCT < 0.0f) {\n            OUTPCT = 0.0f;\n        } else if (SCALEDPCT > 100.0f) {\n            OUTPCT = 100.0f;\n        } else {\n            OUTPCT = SCALEDPCT;\n        }\n    }\n    EFFECTIVEPCT = OUTPCT;\n    RUNNING = REQRUN;\n    KICKACTIVE = KICKING;\n    PWMOUT = TO_UINT((OUTPCT / 100.0f) * TO_REAL(MAXPWMRAW));\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_PACK8",
+      "kind": "functionBlock",
+      "header": "class FB_PACK8 {\npublic:\n    // Inputs\n    IEC_BOOL B0;\n    IEC_BOOL B1;\n    IEC_BOOL B2;\n    IEC_BOOL B3;\n    IEC_BOOL B4;\n    IEC_BOOL B5;\n    IEC_BOOL B6;\n    IEC_BOOL B7;\n    // Outputs\n    IEC_UINT OUTREG;\n    IEC_UINT ACTIVECOUNT;\n    IEC_BOOL ANYON;\n    // Local variables\n    IEC_UINT VAL;\n    IEC_UINT CNT;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_PACK8();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_PACK8() = default;\n};\n",
+      "cpp": "FB_PACK8::FB_PACK8()\n    : B0(false), B1(false), B2(false), B3(false), B4(false), B5(false), B6(false), B7(false)\n{\n    // Initialize variables\n}\n\nvoid FB_PACK8::operator()() {\n    VAL = 0;\n    CNT = 0;\n    if (B0) {\n        VAL = VAL + 1;\n        CNT = CNT + 1;\n    }\n    if (B1) {\n        VAL = VAL + 2;\n        CNT = CNT + 1;\n    }\n    if (B2) {\n        VAL = VAL + 4;\n        CNT = CNT + 1;\n    }\n    if (B3) {\n        VAL = VAL + 8;\n        CNT = CNT + 1;\n    }\n    if (B4) {\n        VAL = VAL + 16;\n        CNT = CNT + 1;\n    }\n    if (B5) {\n        VAL = VAL + 32;\n        CNT = CNT + 1;\n    }\n    if (B6) {\n        VAL = VAL + 64;\n        CNT = CNT + 1;\n    }\n    if (B7) {\n        VAL = VAL + 128;\n        CNT = CNT + 1;\n    }\n    OUTREG = VAL;\n    ACTIVECOUNT = CNT;\n    ANYON = (CNT > 0);\n}\n",
+      "deps": []
+    },
+    {
+      "name": "FB_QUADENCODER",
+      "kind": "functionBlock",
+      "header": "class FB_QUADENCODER {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL CHA;\n    IEC_BOOL CHB;\n    IEC_BOOL INVERTDIR;\n    IEC_INT DIVISOR;\n    IEC_INT MINPOS;\n    IEC_INT MAXPOS;\n    IEC_BOOL LOADEN;\n    IEC_INT LOADPOS;\n    IEC_BOOL RESET;\n    // Outputs\n    IEC_INT POSITION;\n    IEC_BOOL STEPUP;\n    IEC_BOOL STEPDOWN;\n    IEC_BOOL ATMIN;\n    IEC_BOOL ATMAX;\n    // Local variables\n    IEC_INT PREVSTATE;\n    IEC_INT CURSTATE;\n    IEC_INT TRANS;\n    IEC_INT DELTA;\n    IEC_INT SUBCOUNT;\n    IEC_INT EFFDIV;\n    IEC_INT SAFEMIN;\n    IEC_INT SAFEMAX;\n    IEC_INT CURPOS;\n    R_TRIG R_LOAD;\n    IEC_BOOL INITIALIZED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_QUADENCODER();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_QUADENCODER() = default;\n};\n",
+      "cpp": "FB_QUADENCODER::FB_QUADENCODER()\n    : ENABLE(true), INVERTDIR(false), DIVISOR(4), MINPOS(0), MAXPOS(100), LOADEN(false), LOADPOS(0), RESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_QUADENCODER::operator()() {\n    if (MINPOS <= MAXPOS) {\n        SAFEMIN = MINPOS;\n        SAFEMAX = MAXPOS;\n    } else {\n        SAFEMIN = MAXPOS;\n        SAFEMAX = MINPOS;\n    }\n    if (DIVISOR < 1) {\n        EFFDIV = 1;\n    } else {\n        EFFDIV = DIVISOR;\n    }\n    CURSTATE = 0;\n    if (CHA) {\n        CURSTATE = CURSTATE + 2;\n    }\n    if (CHB) {\n        CURSTATE = CURSTATE + 1;\n    }\n    R_LOAD.CLK = LOADEN;\n    R_LOAD();\n    R_LOAD.ENO = true;\n    STEPUP = false;\n    STEPDOWN = false;\n    if (RESET) {\n        CURPOS = 0;\n        SUBCOUNT = 0;\n        PREVSTATE = CURSTATE;\n        INITIALIZED = true;\n    } else if (R_LOAD.Q) {\n        CURPOS = LOADPOS;\n        SUBCOUNT = 0;\n        PREVSTATE = CURSTATE;\n        INITIALIZED = true;\n    } else if (!INITIALIZED) {\n        PREVSTATE = CURSTATE;\n        INITIALIZED = true;\n    } else if (ENABLE) {\n        TRANS = (PREVSTATE * 4) + CURSTATE;\n        switch (TRANS) {\n            case 1:\n            case 7:\n            case 14:\n            case 8:\n                DELTA = 1;\n                break;\n            case 2:\n            case 11:\n            case 13:\n            case 4:\n                DELTA = -1;\n                break;\n            default:\n                DELTA = 0;\n                break;\n        }\n        if (INVERTDIR) {\n            DELTA = -DELTA;\n        }\n        SUBCOUNT = SUBCOUNT + DELTA;\n        PREVSTATE = CURSTATE;\n        if (SUBCOUNT >= EFFDIV) {\n            SUBCOUNT = SUBCOUNT - EFFDIV;\n            if (CURPOS < SAFEMAX) {\n                CURPOS = CURPOS + 1;\n                STEPUP = true;\n            } else {\n                SUBCOUNT = 0;\n            }\n        } else if (SUBCOUNT <= (-EFFDIV)) {\n            SUBCOUNT = SUBCOUNT + EFFDIV;\n            if (CURPOS > SAFEMIN) {\n                CURPOS = CURPOS - 1;\n                STEPDOWN = true;\n            } else {\n                SUBCOUNT = 0;\n            }\n        }\n    } else {\n        PREVSTATE = CURSTATE;\n    }\n    if (CURPOS < SAFEMIN) {\n        CURPOS = SAFEMIN;\n    } else if (CURPOS > SAFEMAX) {\n        CURPOS = SAFEMAX;\n    }\n    POSITION = CURPOS;\n    ATMIN = (CURPOS <= SAFEMIN);\n    ATMAX = (CURPOS >= SAFEMAX);\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        }
+      ]
+    },
+    {
+      "name": "FB_RAMPGEN",
+      "kind": "functionBlock",
+      "header": "class FB_RAMPGEN {\npublic:\n    // Inputs\n    IEC_REAL TARGET;\n    IEC_REAL MAXSTEPUP;\n    IEC_REAL MAXSTEPDOWN;\n    IEC_REAL DTSEC;\n    IEC_BOOL RESET;\n    IEC_REAL RESETVAL;\n    // Outputs\n    IEC_REAL OUTVAL;\n    IEC_BOOL ATTARGET;\n    // Local variables\n    IEC_REAL CURRENT;\n    IEC_REAL STEPUP;\n    IEC_REAL STEPDOWN;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_RAMPGEN();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_RAMPGEN() = default;\n};\n",
+      "cpp": "FB_RAMPGEN::FB_RAMPGEN()\n    : MAXSTEPUP(50.0), MAXSTEPDOWN(50.0), DTSEC(0.05), RESET(false), RESETVAL(0.0)\n{\n    // Initialize variables\n}\n\nvoid FB_RAMPGEN::operator()() {\n    STEPUP = ABS(MAXSTEPUP) * ABS(DTSEC);\n    STEPDOWN = ABS(MAXSTEPDOWN) * ABS(DTSEC);\n    if (RESET) {\n        CURRENT = RESETVAL;\n    } else if (CURRENT < TARGET) {\n        CURRENT = CURRENT + STEPUP;\n        if (CURRENT > TARGET) {\n            CURRENT = TARGET;\n        }\n    } else if (CURRENT > TARGET) {\n        CURRENT = CURRENT - STEPDOWN;\n        if (CURRENT < TARGET) {\n            CURRENT = TARGET;\n        }\n    }\n    OUTVAL = CURRENT;\n    ATTARGET = (CURRENT == TARGET);\n}\n",
+      "deps": [
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        }
+      ]
+    },
+    {
+      "name": "FB_RUNTIMECOUNTER",
+      "kind": "functionBlock",
+      "header": "class FB_RUNTIMECOUNTER {\npublic:\n    // Inputs\n    IEC_BOOL RUN;\n    IEC_REAL DTSEC;\n    IEC_UDINT SERVICEHOURS;\n    IEC_BOOL LOADEN;\n    IEC_UDINT LOADSEC;\n    IEC_BOOL RESET;\n    // Outputs\n    IEC_UDINT TOTALSEC;\n    IEC_UDINT HOURS;\n    IEC_UINT MINUTES;\n    IEC_UINT SECONDS;\n    IEC_BOOL SERVICEDUE;\n    // Local variables\n    R_TRIG R_LOAD;\n    R_TRIG R_RESET;\n    IEC_UDINT SECTOTAL;\n    IEC_REAL ACCSEC;\n    IEC_REAL EFFDT;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_RUNTIMECOUNTER();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_RUNTIMECOUNTER() = default;\n};\n",
+      "cpp": "FB_RUNTIMECOUNTER::FB_RUNTIMECOUNTER()\n    : DTSEC(0.05), SERVICEHOURS(100), LOADEN(false), LOADSEC(0), RESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_RUNTIMECOUNTER::operator()() {\n    R_LOAD.CLK = LOADEN;\n    R_LOAD();\n    R_LOAD.ENO = true;\n    R_RESET.CLK = RESET;\n    R_RESET();\n    R_RESET.ENO = true;\n    if (R_RESET.Q) {\n        SECTOTAL = 0;\n        ACCSEC = 0.0f;\n    } else if (R_LOAD.Q) {\n        SECTOTAL = LOADSEC;\n        ACCSEC = 0.0f;\n    } else if (RUN) {\n        EFFDT = ABS(DTSEC);\n        if (EFFDT > 1.0f) {\n            EFFDT = 1.0f;\n        }\n        ACCSEC = ACCSEC + EFFDT;\n        if (ACCSEC >= 1.0f) {\n            ACCSEC = ACCSEC - 1.0f;\n            SECTOTAL = SECTOTAL + 1;\n        }\n    }\n    TOTALSEC = SECTOTAL;\n    HOURS = SECTOTAL / 3600;\n    MINUTES = TO_UINT((SECTOTAL % 3600) / 60);\n    SECONDS = TO_UINT(SECTOTAL % 60);\n    SERVICEDUE = iec_bool_and((SERVICEHOURS > 0), (HOURS >= SERVICEHOURS));\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        }
+      ]
+    },
+    {
+      "name": "FB_SENSORDIAG",
+      "kind": "functionBlock",
+      "header": "class FB_SENSORDIAG {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_REAL VAL;\n    IEC_REAL LOWFAULTLIM;\n    IEC_REAL HIGHFAULTLIM;\n    IEC_TIME RANGEDELAY;\n    IEC_BOOL ENABLESTUCKCHECK;\n    IEC_REAL MINDELTA;\n    IEC_TIME STUCKTIME;\n    IEC_REAL SAFEVALUE;\n    // Outputs\n    IEC_REAL OUTVAL;\n    IEC_BOOL FAULTLOW;\n    IEC_BOOL FAULTHIGH;\n    IEC_BOOL FAULTSTUCK;\n    IEC_BOOL ANYFAULT;\n    // Local variables\n    TON T_LOW;\n    TON T_HIGH;\n    TON T_STUCK;\n    IEC_REAL REFVAL;\n    IEC_BOOL MOVED;\n    IEC_BOOL INITIALIZED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_SENSORDIAG();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_SENSORDIAG() = default;\n};\n",
+      "cpp": "FB_SENSORDIAG::FB_SENSORDIAG()\n    : ENABLE(true), LOWFAULTLIM(10.0), HIGHFAULTLIM(4085.0), RANGEDELAY(500000000LL), ENABLESTUCKCHECK(false), MINDELTA(1.0), STUCKTIME(60000000000LL), SAFEVALUE(0.0)\n{\n    // Initialize variables\n}\n\nvoid FB_SENSORDIAG::operator()() {\n    if (!ENABLE) {\n        T_LOW.IN = false;\n        T_LOW.PT = RANGEDELAY;\n        T_LOW();\n        T_LOW.ENO = true;\n        T_HIGH.IN = false;\n        T_HIGH.PT = RANGEDELAY;\n        T_HIGH();\n        T_HIGH.ENO = true;\n        T_STUCK.IN = false;\n        T_STUCK.PT = STUCKTIME;\n        T_STUCK();\n        T_STUCK.ENO = true;\n        INITIALIZED = false;\n        FAULTLOW = false;\n        FAULTHIGH = false;\n        FAULTSTUCK = false;\n        ANYFAULT = false;\n        OUTVAL = VAL;\n    } else {\n        if (!INITIALIZED) {\n            REFVAL = VAL;\n            INITIALIZED = true;\n        }\n        T_LOW.IN = (VAL < LOWFAULTLIM);\n        T_LOW.PT = RANGEDELAY;\n        T_LOW();\n        T_LOW.ENO = true;\n        T_HIGH.IN = (VAL > HIGHFAULTLIM);\n        T_HIGH.PT = RANGEDELAY;\n        T_HIGH();\n        T_HIGH.ENO = true;\n        MOVED = (ABS(VAL - REFVAL) > ABS(MINDELTA));\n        if (iec_bool_or(iec_bool_or(iec_bool_or(MOVED, (!ENABLESTUCKCHECK)), T_LOW.Q), T_HIGH.Q)) {\n            REFVAL = VAL;\n        }\n        T_STUCK.IN = iec_bool_and(iec_bool_and(iec_bool_and(iec_bool_and(ENABLESTUCKCHECK, (!MOVED)), (!T_LOW.Q)), (!T_HIGH.Q)), (STUCKTIME > 0LL));\n        T_STUCK.PT = STUCKTIME;\n        T_STUCK();\n        T_STUCK.ENO = true;\n        FAULTLOW = T_LOW.Q;\n        FAULTHIGH = T_HIGH.Q;\n        FAULTSTUCK = T_STUCK.Q;\n        ANYFAULT = iec_bool_or(iec_bool_or(FAULTLOW, FAULTHIGH), FAULTSTUCK);\n        if (ANYFAULT) {\n            OUTVAL = SAFEVALUE;\n        } else {\n            OUTVAL = VAL;\n        }\n    }\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        },
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        }
+      ]
+    },
+    {
+      "name": "FB_SIMPLEPID",
+      "kind": "functionBlock",
+      "header": "class FB_SIMPLEPID {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL MANUALMODE;\n    IEC_REAL MANUALOUT;\n    IEC_REAL SP;\n    IEC_REAL PV;\n    IEC_REAL KP;\n    IEC_REAL KI;\n    IEC_REAL KD;\n    IEC_REAL DTSEC;\n    IEC_REAL DEADBAND;\n    IEC_REAL OUTMIN;\n    IEC_REAL OUTMAX;\n    IEC_BOOL REVERSE;\n    // Outputs\n    IEC_REAL OUTVAL;\n    IEC_REAL ERROR;\n    IEC_BOOL SATURATED;\n    // Local variables\n    IEC_REAL SAFEMIN;\n    IEC_REAL SAFEMAX;\n    IEC_REAL EFFDT;\n    IEC_REAL EFFKP;\n    IEC_REAL EFFKI;\n    IEC_REAL EFFKD;\n    IEC_REAL ERR;\n    IEC_REAL P_TERM;\n    IEC_REAL I_TERM;\n    IEC_REAL NEXTI;\n    IEC_REAL D_TERM;\n    IEC_REAL UNSATOUT;\n    IEC_REAL CLAMPEDOUT;\n    IEC_REAL PREVPV;\n    IEC_BOOL INITIALIZED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_SIMPLEPID();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_SIMPLEPID() = default;\n};\n",
+      "cpp": "FB_SIMPLEPID::FB_SIMPLEPID()\n    : ENABLE(true), MANUALMODE(false), MANUALOUT(0.0), KP(1.0), KI(0.1), KD(0.0), DTSEC(0.05), DEADBAND(0.0), OUTMIN(0.0), OUTMAX(100.0), REVERSE(false)\n{\n    // Initialize variables\n}\n\nvoid FB_SIMPLEPID::operator()() {\n    if (OUTMIN <= OUTMAX) {\n        SAFEMIN = OUTMIN;\n        SAFEMAX = OUTMAX;\n    } else {\n        SAFEMIN = OUTMAX;\n        SAFEMAX = OUTMIN;\n    }\n    EFFDT = ABS(DTSEC);\n    if (EFFDT < 0.0001f) {\n        EFFDT = 0.0001f;\n    }\n    EFFKP = ABS(KP);\n    EFFKI = ABS(KI);\n    EFFKD = ABS(KD);\n    if (!ENABLE) {\n        I_TERM = 0.0f;\n        ERROR = 0.0f;\n        SATURATED = false;\n        PREVPV = PV;\n        INITIALIZED = false;\n        if (0.0f < SAFEMIN) {\n            OUTVAL = SAFEMIN;\n        } else if (0.0f > SAFEMAX) {\n            OUTVAL = SAFEMAX;\n        } else {\n            OUTVAL = 0.0f;\n        }\n    } else if (MANUALMODE) {\n        if (MANUALOUT < SAFEMIN) {\n            CLAMPEDOUT = SAFEMIN;\n        } else if (MANUALOUT > SAFEMAX) {\n            CLAMPEDOUT = SAFEMAX;\n        } else {\n            CLAMPEDOUT = MANUALOUT;\n        }\n        if (REVERSE) {\n            ERR = PV - SP;\n        } else {\n            ERR = SP - PV;\n        }\n        if (ABS(ERR) <= ABS(DEADBAND)) {\n            ERR = 0.0f;\n        }\n        ERROR = ERR;\n        OUTVAL = CLAMPEDOUT;\n        I_TERM = CLAMPEDOUT - (EFFKP * ERR);\n        PREVPV = PV;\n        INITIALIZED = true;\n        SATURATED = iec_bool_or((MANUALOUT < SAFEMIN), (MANUALOUT > SAFEMAX));\n    } else {\n        if (REVERSE) {\n            ERR = PV - SP;\n        } else {\n            ERR = SP - PV;\n        }\n        if (ABS(ERR) <= ABS(DEADBAND)) {\n            ERR = 0.0f;\n        }\n        if (!INITIALIZED) {\n            PREVPV = PV;\n            INITIALIZED = true;\n        }\n        P_TERM = EFFKP * ERR;\n        if (REVERSE) {\n            D_TERM = EFFKD * (PV - PREVPV) / EFFDT;\n        } else {\n            D_TERM = -EFFKD * (PV - PREVPV) / EFFDT;\n        }\n        if (EFFKI == 0.0f) {\n            I_TERM = 0.0f;\n        } else {\n            NEXTI = I_TERM + (EFFKI * ERR * EFFDT);\n            UNSATOUT = P_TERM + NEXTI + D_TERM;\n            if (NOT(iec_bool_or((iec_bool_and((UNSATOUT > SAFEMAX), (ERR > 0.0f))), (iec_bool_and((UNSATOUT < SAFEMIN), (ERR < 0.0f)))))) {\n                I_TERM = NEXTI;\n            }\n        }\n        UNSATOUT = P_TERM + I_TERM + D_TERM;\n        if (UNSATOUT > SAFEMAX) {\n            CLAMPEDOUT = SAFEMAX;\n            SATURATED = true;\n        } else if (UNSATOUT < SAFEMIN) {\n            CLAMPEDOUT = SAFEMIN;\n            SATURATED = true;\n        } else {\n            CLAMPEDOUT = UNSATOUT;\n            SATURATED = false;\n        }\n        OUTVAL = CLAMPEDOUT;\n        ERROR = ERR;\n        PREVPV = PV;\n    }\n}\n",
+      "deps": [
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        },
+        {
+          "library": "iec-std-functions",
+          "name": "NOT"
+        }
+      ]
+    },
+    {
+      "name": "FB_SLOWPWM",
+      "kind": "functionBlock",
+      "header": "class FB_SLOWPWM {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_REAL DUTY;\n    IEC_REAL PERIODSEC;\n    IEC_REAL MINPULSESEC;\n    IEC_REAL DTSEC;\n    // Outputs\n    IEC_BOOL Q;\n    // Local variables\n    IEC_REAL EFFPERIOD;\n    IEC_REAL EFFMIN;\n    IEC_REAL EFFDT;\n    IEC_REAL EFFDUTY;\n    IEC_REAL ONTIME;\n    IEC_REAL ELAPSED;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_SLOWPWM();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_SLOWPWM() = default;\n};\n",
+      "cpp": "FB_SLOWPWM::FB_SLOWPWM()\n    : ENABLE(true), DUTY(0.0), PERIODSEC(4.0), MINPULSESEC(0.2), DTSEC(0.05)\n{\n    // Initialize variables\n}\n\nvoid FB_SLOWPWM::operator()() {\n    if (!ENABLE) {\n        Q = false;\n        ELAPSED = 0.0f;\n    } else {\n        EFFPERIOD = ABS(PERIODSEC);\n        if (EFFPERIOD < 0.1f) {\n            EFFPERIOD = 0.1f;\n        }\n        EFFDT = ABS(DTSEC);\n        EFFMIN = ABS(MINPULSESEC);\n        if (EFFMIN > (EFFPERIOD * 0.5f)) {\n            EFFMIN = EFFPERIOD * 0.5f;\n        }\n        if (DUTY < 0.0f) {\n            EFFDUTY = 0.0f;\n        } else if (DUTY > 100.0f) {\n            EFFDUTY = 100.0f;\n        } else {\n            EFFDUTY = DUTY;\n        }\n        ONTIME = (EFFDUTY / 100.0f) * EFFPERIOD;\n        if (ONTIME < EFFMIN) {\n            ONTIME = 0.0f;\n        } else if ((EFFPERIOD - ONTIME) < EFFMIN) {\n            ONTIME = EFFPERIOD;\n        }\n        Q = iec_bool_and((ELAPSED < ONTIME), (ONTIME > 0.0f));\n        ELAPSED = ELAPSED + EFFDT;\n        if (ELAPSED >= EFFPERIOD) {\n            ELAPSED = ELAPSED - EFFPERIOD;\n            if (ELAPSED >= EFFPERIOD) {\n                ELAPSED = 0.0f;\n            }\n        }\n    }\n}\n",
+      "deps": [
+        {
+          "library": "iec-std-functions",
+          "name": "ABS"
+        }
+      ]
+    },
+    {
+      "name": "FB_STALLDETECT",
+      "kind": "functionBlock",
+      "header": "class FB_STALLDETECT {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL CMD;\n    IEC_BOOL FEEDBACK;\n    IEC_BOOL PULSEMODE;\n    IEC_TIME STARTUPIGNORE;\n    IEC_TIME TIMEOUT;\n    IEC_BOOL AUTORESET;\n    IEC_BOOL ACKRESET;\n    // Outputs\n    IEC_BOOL SAFECMD;\n    IEC_BOOL FAULT;\n    IEC_BOOL MONITORING;\n    // Local variables\n    R_TRIG R_FB;\n    F_TRIG F_FB;\n    R_TRIG R_ACK;\n    TON T_START;\n    TON T_FAULT;\n    IEC_BOOL MOVED;\n    IEC_BOOL FAULTLATCH;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_STALLDETECT();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_STALLDETECT() = default;\n};\n",
+      "cpp": "FB_STALLDETECT::FB_STALLDETECT()\n    : ENABLE(true), PULSEMODE(false), STARTUPIGNORE(0LL), TIMEOUT(5000000000LL), AUTORESET(false), ACKRESET(false)\n{\n    // Initialize variables\n}\n\nvoid FB_STALLDETECT::operator()() {\n    R_FB.CLK = FEEDBACK;\n    R_FB();\n    R_FB.ENO = true;\n    F_FB.CLK = FEEDBACK;\n    F_FB();\n    F_FB.ENO = true;\n    R_ACK.CLK = ACKRESET;\n    R_ACK();\n    R_ACK.ENO = true;\n    MOVED = iec_bool_or(R_FB.Q, F_FB.Q);\n    T_START.IN = iec_bool_and(ENABLE, CMD);\n    T_START.PT = STARTUPIGNORE;\n    T_START();\n    T_START.ENO = true;\n    T_FAULT.IN = iec_bool_and(iec_bool_and(iec_bool_and(iec_bool_and(iec_bool_and(ENABLE, CMD), T_START.Q), (!FAULTLATCH)), (TIMEOUT > 0LL)), (iec_bool_or((iec_bool_and((!PULSEMODE), (!FEEDBACK))), (iec_bool_and(PULSEMODE, (!MOVED))))));\n    T_FAULT.PT = TIMEOUT;\n    T_FAULT();\n    T_FAULT.ENO = true;\n    if (!ENABLE) {\n        FAULTLATCH = false;\n    } else if (T_FAULT.Q) {\n        FAULTLATCH = true;\n    } else if (iec_bool_or(R_ACK.Q, (iec_bool_and(AUTORESET, (!CMD))))) {\n        FAULTLATCH = false;\n    }\n    FAULT = FAULTLATCH;\n    SAFECMD = iec_bool_and(iec_bool_and(ENABLE, CMD), (!FAULTLATCH));\n    MONITORING = iec_bool_and(iec_bool_and(iec_bool_and(ENABLE, CMD), T_START.Q), (!FAULTLATCH));\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "F_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_STEPSEQ",
+      "kind": "functionBlock",
+      "header": "class FB_STEPSEQ {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_BOOL RESET;\n    IEC_BOOL NEXTSTEP;\n    IEC_BOOL EDGEMODE;\n    IEC_INT MAXSTEP;\n    IEC_BOOL JUMPEN;\n    IEC_INT JUMPTARGET;\n    IEC_TIME STEPTIMEOUT;\n    // Outputs\n    IEC_INT STEP;\n    IEC_BOOL STEPENTERED;\n    IEC_BOOL STEPTIMEOK;\n    IEC_BOOL TIMEOUTFAULT;\n    // Local variables\n    R_TRIG R_NEXT;\n    R_TRIG R_JUMP;\n    TON T_STEP;\n    IEC_INT CURSTEP;\n    IEC_INT PREVSTEP;\n    IEC_BOOL CHANGED;\n    IEC_BOOL LASTENTERED;\n    IEC_BOOL FAULT;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_STEPSEQ();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_STEPSEQ() = default;\n};\n",
+      "cpp": "FB_STEPSEQ::FB_STEPSEQ()\n    : ENABLE(true), RESET(false), EDGEMODE(true), MAXSTEP(5), JUMPEN(false), JUMPTARGET(0), STEPTIMEOUT(10000000000LL)\n{\n    // Initialize variables\n}\n\nvoid FB_STEPSEQ::operator()() {\n    R_NEXT.CLK = NEXTSTEP;\n    R_NEXT();\n    R_NEXT.ENO = true;\n    R_JUMP.CLK = JUMPEN;\n    R_JUMP();\n    R_JUMP.ENO = true;\n    PREVSTEP = CURSTEP;\n    if (iec_bool_or((!ENABLE), RESET)) {\n        CURSTEP = 0;\n        FAULT = false;\n    } else if (R_JUMP.Q) {\n        if (JUMPTARGET < 0) {\n            CURSTEP = 0;\n        } else if (JUMPTARGET > MAXSTEP) {\n            CURSTEP = MAXSTEP;\n        } else {\n            CURSTEP = JUMPTARGET;\n        }\n        FAULT = false;\n    } else if (!FAULT) {\n        if (iec_bool_or((iec_bool_and(EDGEMODE, R_NEXT.Q)), (iec_bool_and(iec_bool_and((!EDGEMODE), NEXTSTEP), (!LASTENTERED))))) {\n            if (CURSTEP < MAXSTEP) {\n                CURSTEP = CURSTEP + 1;\n            } else {\n                CURSTEP = 0;\n            }\n        }\n    }\n    CHANGED = (CURSTEP != PREVSTEP);\n    LASTENTERED = CHANGED;\n    T_STEP.IN = iec_bool_and(iec_bool_and(iec_bool_and(iec_bool_and(ENABLE, (CURSTEP != 0)), (!CHANGED)), (!FAULT)), (STEPTIMEOUT > 0LL));\n    T_STEP.PT = STEPTIMEOUT;\n    T_STEP();\n    T_STEP.ENO = true;\n    if (T_STEP.Q) {\n        FAULT = true;\n    }\n    STEP = CURSTEP;\n    STEPENTERED = CHANGED;\n    TIMEOUTFAULT = FAULT;\n    STEPTIMEOK = iec_bool_and(iec_bool_and(ENABLE, (CURSTEP != 0)), (!FAULT));\n}\n",
+      "deps": [
+        {
+          "library": "iec-standard-fb",
+          "name": "R_TRIG"
+        },
+        {
+          "library": "iec-standard-fb",
+          "name": "TON"
+        }
+      ]
+    },
+    {
+      "name": "FB_TIMEWINDOW",
+      "kind": "functionBlock",
+      "header": "class FB_TIMEWINDOW {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_UINT CURHOUR;\n    IEC_UINT CURMIN;\n    IEC_UINT CURDAY;\n    IEC_UINT STARTHOUR;\n    IEC_UINT STARTMIN;\n    IEC_UINT STOPHOUR;\n    IEC_UINT STOPMIN;\n    IEC_BOOL USEDAYMASK;\n    IEC_UINT DAYMASK;\n    IEC_BOOL FORCEON;\n    IEC_BOOL FORCEOFF;\n    // Outputs\n    IEC_BOOL Q;\n    IEC_BOOL INWINDOW;\n    IEC_BOOL TIMEERR;\n    // Local variables\n    IEC_UINT CURTOTAL;\n    IEC_UINT STARTTOTAL;\n    IEC_UINT STOPTOTAL;\n    IEC_UINT CHECKDAY;\n    IEC_UINT DAYDIV;\n    IEC_BOOL TIMEMATCH;\n    IEC_BOOL DAYMATCH;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_TIMEWINDOW();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_TIMEWINDOW() = default;\n};\n",
+      "cpp": "FB_TIMEWINDOW::FB_TIMEWINDOW()\n    : ENABLE(true), CURHOUR(0), CURMIN(0), CURDAY(1), STARTHOUR(6), STARTMIN(0), STOPHOUR(22), STOPMIN(0), USEDAYMASK(false), DAYMASK(127), FORCEON(false), FORCEOFF(false)\n{\n    // Initialize variables\n}\n\nvoid FB_TIMEWINDOW::operator()() {\n    TIMEERR = iec_bool_or(iec_bool_or(iec_bool_or(iec_bool_or(iec_bool_or(iec_bool_or((CURHOUR > 23), (CURMIN > 59)), (STARTHOUR > 23)), (STARTMIN > 59)), (STOPHOUR > 23)), (STOPMIN > 59)), (iec_bool_and(USEDAYMASK, (iec_bool_or((CURDAY < 1), (CURDAY > 7))))));\n    if (TIMEERR) {\n        INWINDOW = false;\n    } else {\n        CURTOTAL = (CURHOUR * 60) + CURMIN;\n        STARTTOTAL = (STARTHOUR * 60) + STARTMIN;\n        STOPTOTAL = (STOPHOUR * 60) + STOPMIN;\n        CHECKDAY = CURDAY;\n        if (STARTTOTAL == STOPTOTAL) {\n            TIMEMATCH = false;\n        } else if (STARTTOTAL < STOPTOTAL) {\n            TIMEMATCH = iec_bool_and((CURTOTAL >= STARTTOTAL), (CURTOTAL < STOPTOTAL));\n        } else {\n            if (CURTOTAL >= STARTTOTAL) {\n                TIMEMATCH = true;\n                CHECKDAY = CURDAY;\n            } else if (CURTOTAL < STOPTOTAL) {\n                TIMEMATCH = true;\n                if (CURDAY == 1) {\n                    CHECKDAY = 7;\n                } else {\n                    CHECKDAY = CURDAY - 1;\n                }\n            } else {\n                TIMEMATCH = false;\n            }\n        }\n        if (!USEDAYMASK) {\n            DAYMATCH = true;\n        } else {\n            switch (CHECKDAY) {\n                case 1:\n                    DAYDIV = 1;\n                    break;\n                case 2:\n                    DAYDIV = 2;\n                    break;\n                case 3:\n                    DAYDIV = 4;\n                    break;\n                case 4:\n                    DAYDIV = 8;\n                    break;\n                case 5:\n                    DAYDIV = 16;\n                    break;\n                case 6:\n                    DAYDIV = 32;\n                    break;\n                case 7:\n                    DAYDIV = 64;\n                    break;\n                default:\n                    DAYDIV = 0;\n                    break;\n            }\n            if (DAYDIV > 0) {\n                DAYMATCH = ((DAYMASK / DAYDIV) % 2) != 0;\n            } else {\n                DAYMATCH = false;\n            }\n        }\n        INWINDOW = iec_bool_and(TIMEMATCH, DAYMATCH);\n    }\n    if (iec_bool_or((!ENABLE), FORCEOFF)) {\n        Q = false;\n    } else if (FORCEON) {\n        Q = true;\n    } else {\n        Q = INWINDOW;\n    }\n}\n",
+      "deps": []
+    },
+    {
+      "name": "FB_UNPACK8",
+      "kind": "functionBlock",
+      "header": "class FB_UNPACK8 {\npublic:\n    // Inputs\n    IEC_BOOL ENABLE;\n    IEC_UINT INREG;\n    IEC_BOOL USEHIGHBYTE;\n    IEC_BOOL CLEARONDISABLE;\n    // Outputs\n    IEC_BOOL B0;\n    IEC_BOOL B1;\n    IEC_BOOL B2;\n    IEC_BOOL B3;\n    IEC_BOOL B4;\n    IEC_BOOL B5;\n    IEC_BOOL B6;\n    IEC_BOOL B7;\n    IEC_UINT BYTEVAL;\n    IEC_UINT ACTIVECOUNT;\n    IEC_BOOL ANYON;\n    // Local variables\n    IEC_UINT WORK;\n    IEC_UINT CNT;\n\n    // Implicit IEC 61131-3 ENO pin (mirrors EN)\n    IEC_BOOL ENO = true;\n\n    // Constructor\n    FB_UNPACK8();\n\n    // Execute function block\n    void operator()();\n\n    virtual ~FB_UNPACK8() = default;\n};\n",
+      "cpp": "FB_UNPACK8::FB_UNPACK8()\n    : ENABLE(true), USEHIGHBYTE(false), CLEARONDISABLE(true)\n{\n    // Initialize variables\n}\n\nvoid FB_UNPACK8::operator()() {\n    if (ENABLE) {\n        if (USEHIGHBYTE) {\n            WORK = (INREG / 256) % 256;\n        } else {\n            WORK = INREG % 256;\n        }\n        BYTEVAL = WORK;\n        CNT = 0;\n        B0 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B0) {\n            CNT = CNT + 1;\n        }\n        B1 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B1) {\n            CNT = CNT + 1;\n        }\n        B2 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B2) {\n            CNT = CNT + 1;\n        }\n        B3 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B3) {\n            CNT = CNT + 1;\n        }\n        B4 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B4) {\n            CNT = CNT + 1;\n        }\n        B5 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B5) {\n            CNT = CNT + 1;\n        }\n        B6 = (WORK % 2) != 0;\n        WORK = WORK / 2;\n        if (B6) {\n            CNT = CNT + 1;\n        }\n        B7 = (WORK % 2) != 0;\n        if (B7) {\n            CNT = CNT + 1;\n        }\n        ACTIVECOUNT = CNT;\n        ANYON = (CNT > 0);\n    } else if (CLEARONDISABLE) {\n        B0 = false;\n        B1 = false;\n        B2 = false;\n        B3 = false;\n        B4 = false;\n        B5 = false;\n        B6 = false;\n        B7 = false;\n        BYTEVAL = 0;\n        ACTIVECOUNT = 0;\n        ANYON = false;\n    }\n}\n",
+      "deps": []
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "additional-function-blocks",
+      "version": "1.0.0"
+    },
+    {
+      "name": "iec-standard-fb",
+      "version": "1.0.0"
+    },
+    {
+      "name": "iec-std-functions",
+      "version": "1.0.0"
+    },
+    {
+      "name": "oscat-basic",
+      "version": "335.0.0"
+    },
+    {
+      "name": "plcopen-softmotion",
+      "version": "0.1.0"
+    },
+    {
+      "name": "hmi-alarms",
+      "version": "1.0.0"
+    },
+    {
+      "name": "standard-widgets",
+      "version": "1.0.0"
+    }
+  ],
+  "sources": [
+    {
+      "fileName": "FB_AlarmLatch.st",
+      "source": "FUNCTION_BLOCK FB_AlarmLatch\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    FaultIn : BOOL;\n    OnDelay : TIME := T#500ms;\n    AutoReset : BOOL := FALSE;\n    Ack : BOOL;\n  END_VAR\n  VAR_OUTPUT\n    AlarmActive : BOOL;\n    AlarmLatched : BOOL;\n    Unacked : BOOL;\n    NewAlarmPulse : BOOL;\n  END_VAR\n  VAR\n    T_Delay : TON;\n    R_Alarm : R_TRIG;\n    R_Ack : R_TRIG;\n    Latched : BOOL;\n    Acked : BOOL;\n  END_VAR\n\n  T_Delay(IN := Enable AND FaultIn, PT := OnDelay);\n  R_Alarm(CLK := T_Delay.Q);\n  R_Ack(CLK := Ack);\n\n  NewAlarmPulse := FALSE;\n\n  IF NOT Enable THEN\n      Latched := FALSE;\n      Acked   := FALSE;\n  ELSE\n      IF R_Alarm.Q THEN\n          Latched       := TRUE;\n          Acked         := FALSE;\n          NewAlarmPulse := TRUE;\n      END_IF;\n\n      IF R_Ack.Q THEN\n          Acked := TRUE;\n      END_IF;\n\n      IF (NOT T_Delay.Q) AND (Acked OR AutoReset) THEN\n          Latched := FALSE;\n          Acked   := FALSE;\n      END_IF;\n  END_IF;\n\n  AlarmActive  := T_Delay.Q;\n  AlarmLatched := Latched;\n  Unacked      := Latched AND (NOT Acked);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_AnalogScaleFilter.st",
+      "source": "FUNCTION_BLOCK FB_AnalogScaleFilter\n  VAR_INPUT\n    RawVal : UINT;\n    RawMin : REAL := 0.0;\n    RawMax : REAL := 4095.0;\n    EngMin : REAL := 0.0;\n    EngMax : REAL := 100.0;\n    Alpha : REAL := 0.2;\n    Clamp : BOOL := TRUE;\n    Reset : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    OutVal : REAL;\n    Percent : REAL;\n    Error : BOOL;\n  END_VAR\n  VAR\n    RawF : REAL;\n    Norm : REAL;\n    FiltNorm : REAL;\n    EffAlpha : REAL;\n    Initialized : BOOL;\n  END_VAR\n\n  IF RawMax = RawMin THEN\n      Error := TRUE;\n  ELSE\n      Error := FALSE;\n      RawF  := UINT_TO_REAL(RawVal);\n      Norm  := (RawF - RawMin) / (RawMax - RawMin);\n\n      IF Clamp THEN\n          IF Norm < 0.0 THEN\n              Norm := 0.0;\n          ELSIF Norm > 1.0 THEN\n              Norm := 1.0;\n          END_IF;\n      END_IF;\n\n      IF Alpha < 0.0 THEN\n          EffAlpha := 0.0;\n      ELSIF Alpha > 1.0 THEN\n          EffAlpha := 1.0;\n      ELSE\n          EffAlpha := Alpha;\n      END_IF;\n\n      IF (NOT Initialized) OR Reset THEN\n          FiltNorm    := Norm;\n          Initialized := TRUE;\n      ELSE\n          FiltNorm := FiltNorm + EffAlpha * (Norm - FiltNorm);\n      END_IF;\n\n      Percent := FiltNorm * 100.0;\n      OutVal  := EngMin + FiltNorm * (EngMax - EngMin);\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_AnalogToServo.st",
+      "source": "FUNCTION_BLOCK FB_AnalogToServo\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    AngleDeg : REAL := 90.0;\n    HomeDeg : REAL := 90.0;\n    OffOnDisable : BOOL := TRUE;\n    MinDeg : REAL := 0.0;\n    MaxDeg : REAL := 180.0;\n    MinPulseMs : REAL := 0.5;\n    MaxPulseMs : REAL := 2.5;\n    PwmFreqHz : REAL := 50.0;\n    PwmMaxRaw : UINT := 65535;\n    Invert : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    PwmOut : UINT;\n    Clamped : BOOL;\n    Error : BOOL;\n  END_VAR\n  VAR\n    PeriodMs : REAL;\n    EffMaxPulse : REAL;\n    TargetDeg : REAL;\n    EffAngle : REAL;\n    Norm : REAL;\n    PulseMs : REAL;\n    Duty : REAL;\n  END_VAR\n\n  IF (PwmFreqHz <= 0.0) OR (MaxDeg <= MinDeg) OR\n     (MinPulseMs < 0.0) OR (MaxPulseMs <= MinPulseMs) THEN\n      Error   := TRUE;\n      Clamped := FALSE;\n      PwmOut  := 0;\n  ELSE\n      PeriodMs := 1000.0 / PwmFreqHz;\n      IF MinPulseMs >= PeriodMs THEN\n          Error   := TRUE;\n          Clamped := FALSE;\n          PwmOut  := 0;\n      ELSE\n          Error := FALSE;\n\n          IF (NOT Enable) AND OffOnDisable THEN\n              Clamped := FALSE;\n              PwmOut  := 0;\n          ELSE\n              IF Enable THEN\n                  TargetDeg := AngleDeg;\n              ELSE\n                  TargetDeg := HomeDeg;\n              END_IF;\n\n              IF TargetDeg < MinDeg THEN\n                  EffAngle := MinDeg;\n                  Clamped  := TRUE;\n              ELSIF TargetDeg > MaxDeg THEN\n                  EffAngle := MaxDeg;\n                  Clamped  := TRUE;\n              ELSE\n                  EffAngle := TargetDeg;\n                  Clamped  := FALSE;\n              END_IF;\n\n              EffMaxPulse := MaxPulseMs;\n              IF EffMaxPulse > PeriodMs THEN\n                  EffMaxPulse := PeriodMs;\n              END_IF;\n\n              Norm := (EffAngle - MinDeg) / (MaxDeg - MinDeg);\n              IF Invert THEN\n                  Norm := 1.0 - Norm;\n              END_IF;\n\n              PulseMs := MinPulseMs + Norm * (EffMaxPulse - MinPulseMs);\n              Duty    := PulseMs / PeriodMs;\n\n              IF Duty < 0.0 THEN\n                  Duty := 0.0;\n              ELSIF Duty > 1.0 THEN\n                  Duty := 1.0;\n              END_IF;\n\n              PwmOut := REAL_TO_UINT(Duty * UINT_TO_REAL(PwmMaxRaw));\n          END_IF;\n      END_IF;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_BlinkPattern.st",
+      "source": "FUNCTION_BLOCK FB_BlinkPattern\n  VAR_INPUT\n    Enable : BOOL;\n    TimeOn : TIME := T#500ms;\n    TimeOff : TIME := T#500ms;\n  END_VAR\n  VAR_OUTPUT\n    Q : BOOL;\n  END_VAR\n  VAR\n    OutState : BOOL;\n    T_On : TON;\n    T_Off : TON;\n    R_En : R_TRIG;\n  END_VAR\n\n  R_En(CLK := Enable);\n\n  IF NOT Enable THEN\n      OutState := FALSE;\n      T_On(IN := FALSE, PT := TimeOn);\n      T_Off(IN := FALSE, PT := TimeOff);\n  ELSE\n      IF R_En.Q THEN\n          OutState := TRUE;\n      END_IF;\n\n      T_On(IN := OutState, PT := TimeOn);\n      T_Off(IN := NOT OutState, PT := TimeOff);\n\n      IF OutState AND T_On.Q THEN\n          OutState := FALSE;\n      ELSIF (NOT OutState) AND T_Off.Q THEN\n          OutState := TRUE;\n      END_IF;\n  END_IF;\n\n  Q := OutState;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_ButtonCtrl.st",
+      "source": "FUNCTION_BLOCK FB_ButtonCtrl\n  VAR_INPUT\n    BtnIn : BOOL;\n    DebounceTime : TIME := T#30ms;\n    LongPressTime : TIME := T#1000ms;\n  END_VAR\n  VAR_OUTPUT\n    State : BOOL;\n    ShortPulse : BOOL;\n    LongPulse : BOOL;\n    LongActive : BOOL;\n  END_VAR\n  VAR\n    T_On : TON;\n    T_Off : TON;\n    T_Long : TON;\n    R_Btn : R_TRIG;\n    F_Btn : F_TRIG;\n    R_Long : R_TRIG;\n    CleanState : BOOL;\n    LongLatch : BOOL;\n  END_VAR\n\n  T_On(IN := BtnIn, PT := DebounceTime);\n  T_Off(IN := NOT BtnIn, PT := DebounceTime);\n\n  IF T_On.Q THEN\n      CleanState := TRUE;\n  ELSIF T_Off.Q THEN\n      CleanState := FALSE;\n  END_IF;\n\n  R_Btn(CLK := CleanState);\n  F_Btn(CLK := CleanState);\n  T_Long(IN := CleanState, PT := LongPressTime);\n  R_Long(CLK := T_Long.Q);\n\n  ShortPulse := FALSE;\n  LongPulse  := FALSE;\n\n  IF R_Btn.Q THEN\n      LongLatch := FALSE;\n  END_IF;\n\n  IF R_Long.Q THEN\n      LongLatch := TRUE;\n      LongPulse := TRUE;\n  END_IF;\n\n  IF F_Btn.Q AND NOT LongLatch THEN\n      ShortPulse := TRUE;\n  END_IF;\n\n  State      := CleanState;\n  LongActive := LongLatch AND CleanState;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_CommWatchdog.st",
+      "source": "FUNCTION_BLOCK FB_CommWatchdog\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    Heartbeat : BOOL;\n    Timeout : TIME := T#5s;\n    AutoRecover : BOOL := TRUE;\n    AckReset : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    CommOK : BOOL;\n    Fault : BOOL;\n    SafeMode : BOOL;\n  END_VAR\n  VAR\n    R_Hb : R_TRIG;\n    F_Hb : F_TRIG;\n    Alive : BOOL;\n    FaultLatch : BOOL;\n    T_Timeout : TON;\n  END_VAR\n\n  R_Hb(CLK := Heartbeat);\n  F_Hb(CLK := Heartbeat);\n  Alive := R_Hb.Q OR F_Hb.Q;\n\n  T_Timeout(IN := Enable AND (NOT Alive), PT := Timeout);\n\n  IF NOT Enable THEN\n      FaultLatch := FALSE;\n  ELSIF T_Timeout.Q THEN\n      FaultLatch := TRUE;\n  ELSIF AckReset OR (AutoRecover AND Alive) THEN\n      FaultLatch := FALSE;\n  END_IF;\n\n  Fault    := FaultLatch;\n  SafeMode := FaultLatch OR (NOT Enable);\n  CommOK   := Enable AND (NOT FaultLatch);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_FlowTotalizer.st",
+      "source": "FUNCTION_BLOCK FB_FlowTotalizer\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    UsePulseMode : BOOL := TRUE;\n    PulseIn : BOOL := FALSE;\n    UnitsPerPulse : REAL := 1.0;\n    RatePerMin : REAL := 0.0;\n    DtSec : REAL := 0.05;\n    BatchTarget : REAL := 0.0;\n    ResetBatch : BOOL := FALSE;\n    ResetTotal : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    TotalVal : REAL;\n    BatchVal : REAL;\n    Remaining : REAL;\n    BatchDone : BOOL;\n    PulseCount : UDINT;\n  END_VAR\n  VAR\n    R_Pulse : R_TRIG;\n    R_ResetBatch : R_TRIG;\n    R_ResetTotal : R_TRIG;\n    Tot : REAL;\n    Bat : REAL;\n    Pulses : UDINT;\n    Delta : REAL;\n  END_VAR\n\n  R_Pulse(CLK := PulseIn);\n  R_ResetBatch(CLK := ResetBatch);\n  R_ResetTotal(CLK := ResetTotal);\n\n  IF R_ResetTotal.Q THEN\n      Tot    := 0.0;\n      Bat    := 0.0;\n      Pulses := 0;\n  ELSIF R_ResetBatch.Q THEN\n      Bat := 0.0;\n  ELSIF Enable THEN\n      Delta := 0.0;\n\n      IF UsePulseMode THEN\n          IF R_Pulse.Q THEN\n              Delta  := ABS(UnitsPerPulse);\n              Pulses := Pulses + 1;\n          END_IF;\n      ELSE\n          IF RatePerMin > 0.0 THEN\n              Delta := RatePerMin * (ABS(DtSec) / 60.0);\n          END_IF;\n      END_IF;\n\n      Tot := Tot + Delta;\n      Bat := Bat + Delta;\n  END_IF;\n\n  TotalVal   := Tot;\n  BatchVal   := Bat;\n  PulseCount := Pulses;\n\n  IF BatchTarget > 0.0 THEN\n      IF Bat >= BatchTarget THEN\n          BatchDone := TRUE;\n          Remaining := 0.0;\n      ELSE\n          BatchDone := FALSE;\n          Remaining := BatchTarget - Bat;\n      END_IF;\n  ELSE\n      BatchDone := FALSE;\n      Remaining := 0.0;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_HysteresisRelay.st",
+      "source": "FUNCTION_BLOCK FB_HysteresisRelay\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    PV : REAL;\n    SP : REAL;\n    Hyst : REAL := 1.0;\n    CoolMode : BOOL := FALSE;\n    MinOnTime : TIME := T#5s;\n    MinOffTime : TIME := T#5s;\n  END_VAR\n  VAR_OUTPUT\n    Q : BOOL;\n  END_VAR\n  VAR\n    HalfH : REAL;\n    ReqOn : BOOL;\n    ReqOff : BOOL;\n    OutState : BOOL;\n    T_MinOn : TON;\n    T_MinOff : TON;\n  END_VAR\n\n  HalfH := ABS(Hyst) * 0.5;\n\n  T_MinOn(IN := OutState, PT := MinOnTime);\n  T_MinOff(IN := NOT OutState, PT := MinOffTime);\n\n  IF NOT CoolMode THEN\n      ReqOn  := (PV <= (SP - HalfH));\n      ReqOff := (PV >= (SP + HalfH));\n  ELSE\n      ReqOn  := (PV >= (SP + HalfH));\n      ReqOff := (PV <= (SP - HalfH));\n  END_IF;\n\n  IF NOT Enable THEN\n      OutState := FALSE;\n  ELSIF (NOT OutState) AND ReqOn AND T_MinOff.Q THEN\n      OutState := TRUE;\n  ELSIF OutState AND ReqOff AND T_MinOn.Q THEN\n      OutState := FALSE;\n  END_IF;\n\n  Q := OutState;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_LeadLag2.st",
+      "source": "FUNCTION_BLOCK FB_LeadLag2\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    CmdRun : BOOL;\n    BoostReq : BOOL := FALSE;\n    Fault1 : BOOL := FALSE;\n    Fault2 : BOOL := FALSE;\n    AutoSwap : BOOL := TRUE;\n    SwapPulse : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    Run1 : BOOL;\n    Run2 : BOOL;\n    LeadUnit : INT;\n    BothFault : BOOL;\n  END_VAR\n  VAR\n    CurLead : INT;\n    Out1 : BOOL;\n    Out2 : BOOL;\n    FirstRunDone : BOOL;\n    R_Cmd : R_TRIG;\n    R_Swap : R_TRIG;\n  END_VAR\n\n  IF (CurLead <> 1) AND (CurLead <> 2) THEN\n      CurLead := 1;\n  END_IF;\n\n  R_Cmd(CLK := CmdRun);\n  R_Swap(CLK := SwapPulse);\n\n  IF R_Swap.Q THEN\n      IF CurLead = 1 THEN\n          CurLead := 2;\n      ELSE\n          CurLead := 1;\n      END_IF;\n  ELSIF R_Cmd.Q AND AutoSwap AND FirstRunDone THEN\n      IF CurLead = 1 THEN\n          CurLead := 2;\n      ELSE\n          CurLead := 1;\n      END_IF;\n  END_IF;\n\n  IF R_Cmd.Q THEN\n      FirstRunDone := TRUE;\n  END_IF;\n\n  IF (CurLead = 1) AND Fault1 AND (NOT Fault2) THEN\n      CurLead := 2;\n  ELSIF (CurLead = 2) AND Fault2 AND (NOT Fault1) THEN\n      CurLead := 1;\n  END_IF;\n\n  BothFault := Fault1 AND Fault2;\n  Out1      := FALSE;\n  Out2      := FALSE;\n\n  IF Enable AND CmdRun AND (NOT BothFault) THEN\n      IF CurLead = 1 THEN\n          Out1 := NOT Fault1;\n          IF BoostReq OR Fault1 THEN\n              Out2 := NOT Fault2;\n          END_IF;\n      ELSE\n          Out2 := NOT Fault2;\n          IF BoostReq OR Fault2 THEN\n              Out1 := NOT Fault1;\n          END_IF;\n      END_IF;\n  END_IF;\n\n  Run1     := Out1;\n  Run2     := Out2;\n  LeadUnit := CurLead;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_LinearLUT5.st",
+      "source": "FUNCTION_BLOCK FB_LinearLUT5\n  VAR_INPUT\n    InX : REAL;\n    X0 : REAL := 0.0;\n    X1 : REAL := 1024.0;\n    X2 : REAL := 2048.0;\n    X3 : REAL := 3072.0;\n    X4 : REAL := 4095.0;\n    Y0 : REAL := 0.0;\n    Y1 : REAL := 25.0;\n    Y2 : REAL := 50.0;\n    Y3 : REAL := 75.0;\n    Y4 : REAL := 100.0;\n    Clamp : BOOL := TRUE;\n  END_VAR\n  VAR_OUTPUT\n    OutY : REAL;\n    OutOfRange : BOOL;\n    Error : BOOL;\n  END_VAR\n\n  IF NOT ((X0 < X1) AND (X1 < X2) AND (X2 < X3) AND (X3 < X4)) THEN\n      Error      := TRUE;\n      OutOfRange := FALSE;\n      OutY       := 0.0;\n  ELSE\n      Error      := FALSE;\n      OutOfRange := (InX < X0) OR (InX > X4);\n\n      IF InX <= X0 THEN\n          IF Clamp THEN\n              OutY := Y0;\n          ELSE\n              OutY := Y0 + ((InX - X0) / (X1 - X0)) * (Y1 - Y0);\n          END_IF;\n      ELSIF InX <= X1 THEN\n          OutY := Y0 + ((InX - X0) / (X1 - X0)) * (Y1 - Y0);\n      ELSIF InX <= X2 THEN\n          OutY := Y1 + ((InX - X1) / (X2 - X1)) * (Y2 - Y1);\n      ELSIF InX <= X3 THEN\n          OutY := Y2 + ((InX - X2) / (X3 - X2)) * (Y3 - Y2);\n      ELSIF InX <= X4 THEN\n          OutY := Y3 + ((InX - X3) / (X4 - X3)) * (Y4 - Y3);\n      ELSE\n          IF Clamp THEN\n              OutY := Y4;\n          ELSE\n              OutY := Y3 + ((InX - X3) / (X4 - X3)) * (Y4 - Y3);\n          END_IF;\n      END_IF;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_Median3.st",
+      "source": "FUNCTION_BLOCK FB_Median3\n  VAR_INPUT\n    InVal : REAL;\n    Reset : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    OutVal : REAL;\n  END_VAR\n  VAR\n    S0 : REAL;\n    S1 : REAL;\n    S2 : REAL;\n    Initialized : BOOL;\n  END_VAR\n\n  IF (NOT Initialized) OR Reset THEN\n      S0          := InVal;\n      S1          := InVal;\n      S2          := InVal;\n      Initialized := TRUE;\n  ELSE\n      S2 := S1;\n      S1 := S0;\n      S0 := InVal;\n  END_IF;\n\n  IF (S0 >= S1) AND (S0 >= S2) THEN\n      IF S1 >= S2 THEN\n          OutVal := S1;\n      ELSE\n          OutVal := S2;\n      END_IF;\n  ELSIF (S1 >= S0) AND (S1 >= S2) THEN\n      IF S0 >= S2 THEN\n          OutVal := S0;\n      ELSE\n          OutVal := S2;\n      END_IF;\n  ELSE\n      IF S0 >= S1 THEN\n          OutVal := S0;\n      ELSE\n          OutVal := S1;\n      END_IF;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_MotorHBridge.st",
+      "source": "FUNCTION_BLOCK FB_MotorHBridge\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    CmdFwd : BOOL;\n    CmdRev : BOOL;\n    LimitFwd : BOOL := FALSE;\n    LimitRev : BOOL := FALSE;\n    SpeedPct : REAL := 100.0;\n    MaxPwmRaw : UINT := 65535;\n    DeadTime : TIME := T#200ms;\n    BrakeOnStop : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    OutFwd : BOOL;\n    OutRev : BOOL;\n    PwmOut : UINT;\n    Direction : INT;\n    Switching : BOOL;\n    ConflictErr : BOOL;\n  END_VAR\n  VAR\n    TargetDir : INT;\n    CurDir : INT;\n    LastActiveDir : INT;\n    T_Idle : TON;\n    EffSpeed : REAL;\n    IsSwitching : BOOL;\n  END_VAR\n\n  T_Idle(IN := (CurDir = 0), PT := DeadTime);\n\n  ConflictErr := CmdFwd AND CmdRev;\n  IsSwitching := FALSE;\n\n  IF (NOT Enable) OR ConflictErr THEN\n      TargetDir := 0;\n  ELSIF CmdFwd AND (NOT LimitFwd) THEN\n      TargetDir := 1;\n  ELSIF CmdRev AND (NOT LimitRev) THEN\n      TargetDir := -1;\n  ELSE\n      TargetDir := 0;\n  END_IF;\n\n  IF TargetDir = 0 THEN\n      CurDir := 0;\n  ELSIF CurDir = TargetDir THEN\n      CurDir := TargetDir;\n  ELSIF CurDir <> 0 THEN\n      CurDir      := 0;\n      IsSwitching := TRUE;\n  ELSE\n      IF (LastActiveDir = 0) OR (TargetDir = LastActiveDir) OR T_Idle.Q THEN\n          CurDir        := TargetDir;\n          LastActiveDir := TargetDir;\n      ELSE\n          IsSwitching := TRUE;\n      END_IF;\n  END_IF;\n\n  IF SpeedPct < 0.0 THEN\n      EffSpeed := 0.0;\n  ELSIF SpeedPct > 100.0 THEN\n      EffSpeed := 100.0;\n  ELSE\n      EffSpeed := SpeedPct;\n  END_IF;\n\n  IF CurDir = 1 THEN\n      OutFwd := TRUE;\n      OutRev := FALSE;\n      PwmOut := REAL_TO_UINT((EffSpeed / 100.0) * UINT_TO_REAL(MaxPwmRaw));\n  ELSIF CurDir = -1 THEN\n      OutFwd := FALSE;\n      OutRev := TRUE;\n      PwmOut := REAL_TO_UINT((EffSpeed / 100.0) * UINT_TO_REAL(MaxPwmRaw));\n  ELSIF BrakeOnStop AND Enable AND (NOT ConflictErr) AND (NOT IsSwitching) THEN\n      OutFwd := TRUE;\n      OutRev := TRUE;\n      PwmOut := MaxPwmRaw;\n  ELSE\n      OutFwd := FALSE;\n      OutRev := FALSE;\n      PwmOut := 0;\n  END_IF;\n\n  Direction := CurDir;\n  Switching := IsSwitching;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_MotorPwmBoost.st",
+      "source": "FUNCTION_BLOCK FB_MotorPwmBoost\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    SpeedPct : REAL := 0.0;\n    DeadbandPct : REAL := 1.0;\n    MinRunPct : REAL := 30.0;\n    KickPct : REAL := 100.0;\n    KickTime : TIME := T#250ms;\n    MaxPwmRaw : UINT := 65535;\n  END_VAR\n  VAR_OUTPUT\n    PwmOut : UINT;\n    EffectivePct : REAL;\n    Running : BOOL;\n    KickActive : BOOL;\n  END_VAR\n  VAR\n    EffSpeed : REAL;\n    EffDead : REAL;\n    EffMin : REAL;\n    EffKick : REAL;\n    Norm : REAL;\n    ScaledPct : REAL;\n    OutPct : REAL;\n    ReqRun : BOOL;\n    Kicking : BOOL;\n    R_Run : R_TRIG;\n    T_Kick : TON;\n  END_VAR\n\n  IF SpeedPct < 0.0 THEN\n      EffSpeed := 0.0;\n  ELSIF SpeedPct > 100.0 THEN\n      EffSpeed := 100.0;\n  ELSE\n      EffSpeed := SpeedPct;\n  END_IF;\n\n  IF DeadbandPct < 0.0 THEN\n      EffDead := 0.0;\n  ELSIF DeadbandPct > 99.0 THEN\n      EffDead := 99.0;\n  ELSE\n      EffDead := DeadbandPct;\n  END_IF;\n\n  IF MinRunPct < 0.0 THEN\n      EffMin := 0.0;\n  ELSIF MinRunPct > 100.0 THEN\n      EffMin := 100.0;\n  ELSE\n      EffMin := MinRunPct;\n  END_IF;\n\n  IF KickPct < 0.0 THEN\n      EffKick := 0.0;\n  ELSIF KickPct > 100.0 THEN\n      EffKick := 100.0;\n  ELSE\n      EffKick := KickPct;\n  END_IF;\n\n  ReqRun := Enable AND (EffSpeed > EffDead);\n  R_Run(CLK := ReqRun);\n\n  IF NOT ReqRun THEN\n      Kicking := FALSE;\n  ELSIF R_Run.Q AND (KickTime > T#0s) THEN\n      Kicking := TRUE;\n  END_IF;\n\n  T_Kick(IN := Kicking, PT := KickTime);\n\n  IF T_Kick.Q THEN\n      Kicking := FALSE;\n  END_IF;\n\n  IF NOT ReqRun THEN\n      OutPct := 0.0;\n  ELSIF Kicking THEN\n      OutPct := EffKick;\n  ELSE\n      Norm      := (EffSpeed - EffDead) / (100.0 - EffDead);\n      ScaledPct := EffMin + Norm * (100.0 - EffMin);\n\n      IF ScaledPct < 0.0 THEN\n          OutPct := 0.0;\n      ELSIF ScaledPct > 100.0 THEN\n          OutPct := 100.0;\n      ELSE\n          OutPct := ScaledPct;\n      END_IF;\n  END_IF;\n\n  EffectivePct := OutPct;\n  Running      := ReqRun;\n  KickActive   := Kicking;\n  PwmOut       := REAL_TO_UINT((OutPct / 100.0) * UINT_TO_REAL(MaxPwmRaw));\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_Pack8.st",
+      "source": "FUNCTION_BLOCK FB_Pack8\n  VAR_INPUT\n    B0 : BOOL := FALSE;\n    B1 : BOOL := FALSE;\n    B2 : BOOL := FALSE;\n    B3 : BOOL := FALSE;\n    B4 : BOOL := FALSE;\n    B5 : BOOL := FALSE;\n    B6 : BOOL := FALSE;\n    B7 : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    OutReg : UINT;\n    ActiveCount : UINT;\n    AnyOn : BOOL;\n  END_VAR\n  VAR\n    Val : UINT;\n    Cnt : UINT;\n  END_VAR\n\n  Val := 0;\n  Cnt := 0;\n\n  IF B0 THEN\n      Val := Val + 1;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B1 THEN\n      Val := Val + 2;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B2 THEN\n      Val := Val + 4;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B3 THEN\n      Val := Val + 8;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B4 THEN\n      Val := Val + 16;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B5 THEN\n      Val := Val + 32;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B6 THEN\n      Val := Val + 64;\n      Cnt := Cnt + 1;\n  END_IF;\n  IF B7 THEN\n      Val := Val + 128;\n      Cnt := Cnt + 1;\n  END_IF;\n\n  OutReg      := Val;\n  ActiveCount := Cnt;\n  AnyOn       := (Cnt > 0);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_QuadEncoder.st",
+      "source": "FUNCTION_BLOCK FB_QuadEncoder\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    ChA : BOOL;\n    ChB : BOOL;\n    InvertDir : BOOL := FALSE;\n    Divisor : INT := 4;\n    MinPos : INT := 0;\n    MaxPos : INT := 100;\n    LoadEn : BOOL := FALSE;\n    LoadPos : INT := 0;\n    Reset : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    Position : INT;\n    StepUp : BOOL;\n    StepDown : BOOL;\n    AtMin : BOOL;\n    AtMax : BOOL;\n  END_VAR\n  VAR\n    PrevState : INT;\n    CurState : INT;\n    Trans : INT;\n    Delta : INT;\n    SubCount : INT;\n    EffDiv : INT;\n    SafeMin : INT;\n    SafeMax : INT;\n    CurPos : INT;\n    R_Load : R_TRIG;\n    Initialized : BOOL;\n  END_VAR\n\n  IF MinPos <= MaxPos THEN\n      SafeMin := MinPos;\n      SafeMax := MaxPos;\n  ELSE\n      SafeMin := MaxPos;\n      SafeMax := MinPos;\n  END_IF;\n\n  IF Divisor < 1 THEN\n      EffDiv := 1;\n  ELSE\n      EffDiv := Divisor;\n  END_IF;\n\n  CurState := 0;\n  IF ChA THEN\n      CurState := CurState + 2;\n  END_IF;\n  IF ChB THEN\n      CurState := CurState + 1;\n  END_IF;\n\n  R_Load(CLK := LoadEn);\n  StepUp   := FALSE;\n  StepDown := FALSE;\n\n  IF Reset THEN\n      CurPos      := 0;\n      SubCount    := 0;\n      PrevState   := CurState;\n      Initialized := TRUE;\n  ELSIF R_Load.Q THEN\n      CurPos      := LoadPos;\n      SubCount    := 0;\n      PrevState   := CurState;\n      Initialized := TRUE;\n  ELSIF NOT Initialized THEN\n      PrevState   := CurState;\n      Initialized := TRUE;\n  ELSIF Enable THEN\n      Trans := (PrevState * 4) + CurState;\n\n      CASE Trans OF\n          1, 7, 14, 8:\n              Delta := 1;\n          2, 11, 13, 4:\n              Delta := -1;\n      ELSE\n          Delta := 0;\n      END_CASE;\n\n      IF InvertDir THEN\n          Delta := -Delta;\n      END_IF;\n\n      SubCount  := SubCount + Delta;\n      PrevState := CurState;\n\n      IF SubCount >= EffDiv THEN\n          SubCount := SubCount - EffDiv;\n          IF CurPos < SafeMax THEN\n              CurPos := CurPos + 1;\n              StepUp := TRUE;\n          ELSE\n              SubCount := 0;\n          END_IF;\n      ELSIF SubCount <= (-EffDiv) THEN\n          SubCount := SubCount + EffDiv;\n          IF CurPos > SafeMin THEN\n              CurPos   := CurPos - 1;\n              StepDown := TRUE;\n          ELSE\n              SubCount := 0;\n          END_IF;\n      END_IF;\n  ELSE\n      PrevState := CurState;\n  END_IF;\n\n  IF CurPos < SafeMin THEN\n      CurPos := SafeMin;\n  ELSIF CurPos > SafeMax THEN\n      CurPos := SafeMax;\n  END_IF;\n\n  Position := CurPos;\n  AtMin    := (CurPos <= SafeMin);\n  AtMax    := (CurPos >= SafeMax);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_RampGen.st",
+      "source": "FUNCTION_BLOCK FB_RampGen\n  VAR_INPUT\n    Target : REAL;\n    MaxStepUp : REAL := 50.0;\n    MaxStepDown : REAL := 50.0;\n    DtSec : REAL := 0.05;\n    Reset : BOOL := FALSE;\n    ResetVal : REAL := 0.0;\n  END_VAR\n  VAR_OUTPUT\n    OutVal : REAL;\n    AtTarget : BOOL;\n  END_VAR\n  VAR\n    Current : REAL;\n    StepUp : REAL;\n    StepDown : REAL;\n  END_VAR\n\n  StepUp   := ABS(MaxStepUp) * ABS(DtSec);\n  StepDown := ABS(MaxStepDown) * ABS(DtSec);\n\n  IF Reset THEN\n      Current := ResetVal;\n  ELSIF Current < Target THEN\n      Current := Current + StepUp;\n      IF Current > Target THEN\n          Current := Target;\n      END_IF;\n  ELSIF Current > Target THEN\n      Current := Current - StepDown;\n      IF Current < Target THEN\n          Current := Target;\n      END_IF;\n  END_IF;\n\n  OutVal   := Current;\n  AtTarget := (Current = Target);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_RuntimeCounter.st",
+      "source": "FUNCTION_BLOCK FB_RuntimeCounter\n  VAR_INPUT\n    Run : BOOL;\n    DtSec : REAL := 0.05;\n    ServiceHours : UDINT := 100;\n    LoadEn : BOOL := FALSE;\n    LoadSec : UDINT := 0;\n    Reset : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    TotalSec : UDINT;\n    Hours : UDINT;\n    Minutes : UINT;\n    Seconds : UINT;\n    ServiceDue : BOOL;\n  END_VAR\n  VAR\n    R_Load : R_TRIG;\n    R_Reset : R_TRIG;\n    SecTotal : UDINT;\n    AccSec : REAL;\n    EffDt : REAL;\n  END_VAR\n\n  R_Load(CLK := LoadEn);\n  R_Reset(CLK := Reset);\n\n  IF R_Reset.Q THEN\n      SecTotal := 0;\n      AccSec   := 0.0;\n  ELSIF R_Load.Q THEN\n      SecTotal := LoadSec;\n      AccSec   := 0.0;\n  ELSIF Run THEN\n      EffDt := ABS(DtSec);\n      IF EffDt > 1.0 THEN\n          EffDt := 1.0;\n      END_IF;\n\n      AccSec := AccSec + EffDt;\n      IF AccSec >= 1.0 THEN\n          AccSec   := AccSec - 1.0;\n          SecTotal := SecTotal + 1;\n      END_IF;\n  END_IF;\n\n  TotalSec   := SecTotal;\n  Hours      := SecTotal / 3600;\n  Minutes    := UDINT_TO_UINT((SecTotal MOD 3600) / 60);\n  Seconds    := UDINT_TO_UINT(SecTotal MOD 60);\n  ServiceDue := (ServiceHours > 0) AND (Hours >= ServiceHours);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_SensorDiag.st",
+      "source": "FUNCTION_BLOCK FB_SensorDiag\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    Val : REAL;\n    LowFaultLim : REAL := 10.0;\n    HighFaultLim : REAL := 4085.0;\n    RangeDelay : TIME := T#500ms;\n    EnableStuckCheck : BOOL := FALSE;\n    MinDelta : REAL := 1.0;\n    StuckTime : TIME := T#60s;\n    SafeValue : REAL := 0.0;\n  END_VAR\n  VAR_OUTPUT\n    OutVal : REAL;\n    FaultLow : BOOL;\n    FaultHigh : BOOL;\n    FaultStuck : BOOL;\n    AnyFault : BOOL;\n  END_VAR\n  VAR\n    T_Low : TON;\n    T_High : TON;\n    T_Stuck : TON;\n    RefVal : REAL;\n    Moved : BOOL;\n    Initialized : BOOL;\n  END_VAR\n\n  IF NOT Enable THEN\n      T_Low(IN := FALSE, PT := RangeDelay);\n      T_High(IN := FALSE, PT := RangeDelay);\n      T_Stuck(IN := FALSE, PT := StuckTime);\n      Initialized := FALSE;\n      FaultLow    := FALSE;\n      FaultHigh   := FALSE;\n      FaultStuck  := FALSE;\n      AnyFault    := FALSE;\n      OutVal      := Val;\n  ELSE\n      IF NOT Initialized THEN\n          RefVal      := Val;\n          Initialized := TRUE;\n      END_IF;\n\n      T_Low(IN := (Val < LowFaultLim), PT := RangeDelay);\n      T_High(IN := (Val > HighFaultLim), PT := RangeDelay);\n\n      Moved := (ABS(Val - RefVal) > ABS(MinDelta));\n      IF Moved OR (NOT EnableStuckCheck) OR T_Low.Q OR T_High.Q THEN\n          RefVal := Val;\n      END_IF;\n\n      T_Stuck(\n          IN := EnableStuckCheck AND (NOT Moved) AND\n                (NOT T_Low.Q) AND (NOT T_High.Q) AND (StuckTime > T#0s),\n          PT := StuckTime\n      );\n\n      FaultLow   := T_Low.Q;\n      FaultHigh  := T_High.Q;\n      FaultStuck := T_Stuck.Q;\n      AnyFault   := FaultLow OR FaultHigh OR FaultStuck;\n\n      IF AnyFault THEN\n          OutVal := SafeValue;\n      ELSE\n          OutVal := Val;\n      END_IF;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_SimplePID.st",
+      "source": "FUNCTION_BLOCK FB_SimplePID\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    ManualMode : BOOL := FALSE;\n    ManualOut : REAL := 0.0;\n    SP : REAL;\n    PV : REAL;\n    Kp : REAL := 1.0;\n    Ki : REAL := 0.1;\n    Kd : REAL := 0.0;\n    DtSec : REAL := 0.05;\n    Deadband : REAL := 0.0;\n    OutMin : REAL := 0.0;\n    OutMax : REAL := 100.0;\n    Reverse : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    OutVal : REAL;\n    Error : REAL;\n    Saturated : BOOL;\n  END_VAR\n  VAR\n    SafeMin : REAL;\n    SafeMax : REAL;\n    EffDt : REAL;\n    EffKp : REAL;\n    EffKi : REAL;\n    EffKd : REAL;\n    Err : REAL;\n    P_Term : REAL;\n    I_Term : REAL;\n    NextI : REAL;\n    D_Term : REAL;\n    UnsatOut : REAL;\n    ClampedOut : REAL;\n    PrevPV : REAL;\n    Initialized : BOOL;\n  END_VAR\n\n  IF OutMin <= OutMax THEN\n      SafeMin := OutMin;\n      SafeMax := OutMax;\n  ELSE\n      SafeMin := OutMax;\n      SafeMax := OutMin;\n  END_IF;\n\n  EffDt := ABS(DtSec);\n  IF EffDt < 0.0001 THEN\n      EffDt := 0.0001;\n  END_IF;\n\n  EffKp := ABS(Kp);\n  EffKi := ABS(Ki);\n  EffKd := ABS(Kd);\n\n  IF NOT Enable THEN\n      I_Term      := 0.0;\n      Error       := 0.0;\n      Saturated   := FALSE;\n      PrevPV      := PV;\n      Initialized := FALSE;\n\n      IF 0.0 < SafeMin THEN\n          OutVal := SafeMin;\n      ELSIF 0.0 > SafeMax THEN\n          OutVal := SafeMax;\n      ELSE\n          OutVal := 0.0;\n      END_IF;\n  ELSIF ManualMode THEN\n      IF ManualOut < SafeMin THEN\n          ClampedOut := SafeMin;\n      ELSIF ManualOut > SafeMax THEN\n          ClampedOut := SafeMax;\n      ELSE\n          ClampedOut := ManualOut;\n      END_IF;\n\n      IF Reverse THEN\n          Err := PV - SP;\n      ELSE\n          Err := SP - PV;\n      END_IF;\n\n      IF ABS(Err) <= ABS(Deadband) THEN\n          Err := 0.0;\n      END_IF;\n\n      Error       := Err;\n      OutVal      := ClampedOut;\n      I_Term      := ClampedOut - (EffKp * Err);\n      PrevPV      := PV;\n      Initialized := TRUE;\n      Saturated   := (ManualOut < SafeMin) OR (ManualOut > SafeMax);\n  ELSE\n      IF Reverse THEN\n          Err := PV - SP;\n      ELSE\n          Err := SP - PV;\n      END_IF;\n\n      IF ABS(Err) <= ABS(Deadband) THEN\n          Err := 0.0;\n      END_IF;\n\n      IF NOT Initialized THEN\n          PrevPV      := PV;\n          Initialized := TRUE;\n      END_IF;\n\n      P_Term := EffKp * Err;\n\n      IF Reverse THEN\n          D_Term := EffKd * (PV - PrevPV) / EffDt;\n      ELSE\n          D_Term := -EffKd * (PV - PrevPV) / EffDt;\n      END_IF;\n\n      IF EffKi = 0.0 THEN\n          I_Term := 0.0;\n      ELSE\n          NextI    := I_Term + (EffKi * Err * EffDt);\n          UnsatOut := P_Term + NextI + D_Term;\n\n          IF NOT (((UnsatOut > SafeMax) AND (Err > 0.0)) OR\n                  ((UnsatOut < SafeMin) AND (Err < 0.0))) THEN\n              I_Term := NextI;\n          END_IF;\n      END_IF;\n\n      UnsatOut := P_Term + I_Term + D_Term;\n\n      IF UnsatOut > SafeMax THEN\n          ClampedOut := SafeMax;\n          Saturated  := TRUE;\n      ELSIF UnsatOut < SafeMin THEN\n          ClampedOut := SafeMin;\n          Saturated  := TRUE;\n      ELSE\n          ClampedOut := UnsatOut;\n          Saturated  := FALSE;\n      END_IF;\n\n      OutVal := ClampedOut;\n      Error  := Err;\n      PrevPV := PV;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_SlowPWM.st",
+      "source": "FUNCTION_BLOCK FB_SlowPWM\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    Duty : REAL := 0.0;\n    PeriodSec : REAL := 4.0;\n    MinPulseSec : REAL := 0.2;\n    DtSec : REAL := 0.05;\n  END_VAR\n  VAR_OUTPUT\n    Q : BOOL;\n  END_VAR\n  VAR\n    EffPeriod : REAL;\n    EffMin : REAL;\n    EffDt : REAL;\n    EffDuty : REAL;\n    OnTime : REAL;\n    Elapsed : REAL;\n  END_VAR\n\n  IF NOT Enable THEN\n      Q       := FALSE;\n      Elapsed := 0.0;\n  ELSE\n      EffPeriod := ABS(PeriodSec);\n      IF EffPeriod < 0.1 THEN\n          EffPeriod := 0.1;\n      END_IF;\n\n      EffDt  := ABS(DtSec);\n      EffMin := ABS(MinPulseSec);\n      IF EffMin > (EffPeriod * 0.5) THEN\n          EffMin := EffPeriod * 0.5;\n      END_IF;\n\n      IF Duty < 0.0 THEN\n          EffDuty := 0.0;\n      ELSIF Duty > 100.0 THEN\n          EffDuty := 100.0;\n      ELSE\n          EffDuty := Duty;\n      END_IF;\n\n      OnTime := (EffDuty / 100.0) * EffPeriod;\n\n      IF OnTime < EffMin THEN\n          OnTime := 0.0;\n      ELSIF (EffPeriod - OnTime) < EffMin THEN\n          OnTime := EffPeriod;\n      END_IF;\n\n      Q := (Elapsed < OnTime) AND (OnTime > 0.0);\n\n      Elapsed := Elapsed + EffDt;\n      IF Elapsed >= EffPeriod THEN\n          Elapsed := Elapsed - EffPeriod;\n          IF Elapsed >= EffPeriod THEN\n              Elapsed := 0.0;\n          END_IF;\n      END_IF;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_StallDetect.st",
+      "source": "FUNCTION_BLOCK FB_StallDetect\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    Cmd : BOOL;\n    Feedback : BOOL;\n    PulseMode : BOOL := FALSE;\n    StartupIgnore : TIME := T#0s;\n    Timeout : TIME := T#5s;\n    AutoReset : BOOL := FALSE;\n    AckReset : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    SafeCmd : BOOL;\n    Fault : BOOL;\n    Monitoring : BOOL;\n  END_VAR\n  VAR\n    R_Fb : R_TRIG;\n    F_Fb : F_TRIG;\n    R_Ack : R_TRIG;\n    T_Start : TON;\n    T_Fault : TON;\n    Moved : BOOL;\n    FaultLatch : BOOL;\n  END_VAR\n\n  R_Fb(CLK := Feedback);\n  F_Fb(CLK := Feedback);\n  R_Ack(CLK := AckReset);\n  Moved := R_Fb.Q OR F_Fb.Q;\n\n  T_Start(IN := Enable AND Cmd, PT := StartupIgnore);\n\n  T_Fault(\n      IN := Enable AND Cmd AND T_Start.Q AND (NOT FaultLatch) AND\n            (Timeout > T#0s) AND\n            (((NOT PulseMode) AND (NOT Feedback)) OR\n             (PulseMode AND (NOT Moved))),\n      PT := Timeout\n  );\n\n  IF NOT Enable THEN\n      FaultLatch := FALSE;\n  ELSIF T_Fault.Q THEN\n      FaultLatch := TRUE;\n  ELSIF R_Ack.Q OR (AutoReset AND (NOT Cmd)) THEN\n      FaultLatch := FALSE;\n  END_IF;\n\n  Fault      := FaultLatch;\n  SafeCmd    := Enable AND Cmd AND (NOT FaultLatch);\n  Monitoring := Enable AND Cmd AND T_Start.Q AND (NOT FaultLatch);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_StepSeq.st",
+      "source": "FUNCTION_BLOCK FB_StepSeq\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    Reset : BOOL := FALSE;\n    NextStep : BOOL;\n    EdgeMode : BOOL := TRUE;\n    MaxStep : INT := 5;\n    JumpEn : BOOL := FALSE;\n    JumpTarget : INT := 0;\n    StepTimeout : TIME := T#10s;\n  END_VAR\n  VAR_OUTPUT\n    Step : INT;\n    StepEntered : BOOL;\n    StepTimeOK : BOOL;\n    TimeoutFault : BOOL;\n  END_VAR\n  VAR\n    R_Next : R_TRIG;\n    R_Jump : R_TRIG;\n    T_Step : TON;\n    CurStep : INT;\n    PrevStep : INT;\n    Changed : BOOL;\n    LastEntered : BOOL;\n    Fault : BOOL;\n  END_VAR\n\n  R_Next(CLK := NextStep);\n  R_Jump(CLK := JumpEn);\n  PrevStep := CurStep;\n\n  IF (NOT Enable) OR Reset THEN\n      CurStep := 0;\n      Fault   := FALSE;\n  ELSIF R_Jump.Q THEN\n      IF JumpTarget < 0 THEN\n          CurStep := 0;\n      ELSIF JumpTarget > MaxStep THEN\n          CurStep := MaxStep;\n      ELSE\n          CurStep := JumpTarget;\n      END_IF;\n      Fault := FALSE;\n  ELSIF NOT Fault THEN\n      IF (EdgeMode AND R_Next.Q) OR\n         ((NOT EdgeMode) AND NextStep AND (NOT LastEntered)) THEN\n          IF CurStep < MaxStep THEN\n              CurStep := CurStep + 1;\n          ELSE\n              CurStep := 0;\n          END_IF;\n      END_IF;\n  END_IF;\n\n  Changed     := (CurStep <> PrevStep);\n  LastEntered := Changed;\n\n  T_Step(\n      IN := Enable AND (CurStep <> 0) AND (NOT Changed) AND\n            (NOT Fault) AND (StepTimeout > T#0s),\n      PT := StepTimeout\n  );\n\n  IF T_Step.Q THEN\n      Fault := TRUE;\n  END_IF;\n\n  Step         := CurStep;\n  StepEntered  := Changed;\n  TimeoutFault := Fault;\n  StepTimeOK   := Enable AND (CurStep <> 0) AND (NOT Fault);\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_TimeWindow.st",
+      "source": "FUNCTION_BLOCK FB_TimeWindow\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    CurHour : UINT := 0;\n    CurMin : UINT := 0;\n    CurDay : UINT := 1;\n    StartHour : UINT := 6;\n    StartMin : UINT := 0;\n    StopHour : UINT := 22;\n    StopMin : UINT := 0;\n    UseDayMask : BOOL := FALSE;\n    DayMask : UINT := 127;\n    ForceOn : BOOL := FALSE;\n    ForceOff : BOOL := FALSE;\n  END_VAR\n  VAR_OUTPUT\n    Q : BOOL;\n    InWindow : BOOL;\n    TimeErr : BOOL;\n  END_VAR\n  VAR\n    CurTotal : UINT;\n    StartTotal : UINT;\n    StopTotal : UINT;\n    CheckDay : UINT;\n    DayDiv : UINT;\n    TimeMatch : BOOL;\n    DayMatch : BOOL;\n  END_VAR\n\n  TimeErr := (CurHour > 23) OR (CurMin > 59) OR\n             (StartHour > 23) OR (StartMin > 59) OR\n             (StopHour > 23) OR (StopMin > 59) OR\n             (UseDayMask AND ((CurDay < 1) OR (CurDay > 7)));\n\n  IF TimeErr THEN\n      InWindow := FALSE;\n  ELSE\n      CurTotal   := (CurHour * 60) + CurMin;\n      StartTotal := (StartHour * 60) + StartMin;\n      StopTotal  := (StopHour * 60) + StopMin;\n      CheckDay   := CurDay;\n\n      IF StartTotal = StopTotal THEN\n          TimeMatch := FALSE;\n      ELSIF StartTotal < StopTotal THEN\n          TimeMatch := (CurTotal >= StartTotal) AND (CurTotal < StopTotal);\n      ELSE\n          IF CurTotal >= StartTotal THEN\n              TimeMatch := TRUE;\n              CheckDay  := CurDay;\n          ELSIF CurTotal < StopTotal THEN\n              TimeMatch := TRUE;\n              IF CurDay = 1 THEN\n                  CheckDay := 7;\n              ELSE\n                  CheckDay := CurDay - 1;\n              END_IF;\n          ELSE\n              TimeMatch := FALSE;\n          END_IF;\n      END_IF;\n\n      IF NOT UseDayMask THEN\n          DayMatch := TRUE;\n      ELSE\n          CASE CheckDay OF\n              1: DayDiv := 1;\n              2: DayDiv := 2;\n              3: DayDiv := 4;\n              4: DayDiv := 8;\n              5: DayDiv := 16;\n              6: DayDiv := 32;\n              7: DayDiv := 64;\n          ELSE\n              DayDiv := 0;\n          END_CASE;\n\n          IF DayDiv > 0 THEN\n              DayMatch := ((DayMask / DayDiv) MOD 2) <> 0;\n          ELSE\n              DayMatch := FALSE;\n          END_IF;\n      END_IF;\n\n      InWindow := TimeMatch AND DayMatch;\n  END_IF;\n\n  IF (NOT Enable) OR ForceOff THEN\n      Q := FALSE;\n  ELSIF ForceOn THEN\n      Q := TRUE;\n  ELSE\n      Q := InWindow;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    },
+    {
+      "fileName": "FB_Unpack8.st",
+      "source": "FUNCTION_BLOCK FB_Unpack8\n  VAR_INPUT\n    Enable : BOOL := TRUE;\n    InReg : UINT;\n    UseHighByte : BOOL := FALSE;\n    ClearOnDisable : BOOL := TRUE;\n  END_VAR\n  VAR_OUTPUT\n    B0 : BOOL;\n    B1 : BOOL;\n    B2 : BOOL;\n    B3 : BOOL;\n    B4 : BOOL;\n    B5 : BOOL;\n    B6 : BOOL;\n    B7 : BOOL;\n    ByteVal : UINT;\n    ActiveCount : UINT;\n    AnyOn : BOOL;\n  END_VAR\n  VAR\n    Work : UINT;\n    Cnt : UINT;\n  END_VAR\n\n  IF Enable THEN\n      IF UseHighByte THEN\n          Work := (InReg / 256) MOD 256;\n      ELSE\n          Work := InReg MOD 256;\n      END_IF;\n\n      ByteVal := Work;\n      Cnt     := 0;\n\n      B0 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B0 THEN Cnt := Cnt + 1; END_IF;\n\n      B1 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B1 THEN Cnt := Cnt + 1; END_IF;\n\n      B2 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B2 THEN Cnt := Cnt + 1; END_IF;\n\n      B3 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B3 THEN Cnt := Cnt + 1; END_IF;\n\n      B4 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B4 THEN Cnt := Cnt + 1; END_IF;\n\n      B5 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B5 THEN Cnt := Cnt + 1; END_IF;\n\n      B6 := (Work MOD 2) <> 0;\n      Work := Work / 2;\n      IF B6 THEN Cnt := Cnt + 1; END_IF;\n\n      B7 := (Work MOD 2) <> 0;\n      IF B7 THEN Cnt := Cnt + 1; END_IF;\n\n      ActiveCount := Cnt;\n      AnyOn       := (Cnt > 0);\n  ELSIF ClearOnDisable THEN\n      B0          := FALSE;\n      B1          := FALSE;\n      B2          := FALSE;\n      B3          := FALSE;\n      B4          := FALSE;\n      B5          := FALSE;\n      B6          := FALSE;\n      B7          := FALSE;\n      ByteVal     := 0;\n      ActiveCount := 0;\n      AnyOn       := FALSE;\n  END_IF;\nEND_FUNCTION_BLOCK\n"
+    }
+  ]
+}
